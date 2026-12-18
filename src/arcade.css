@@ -1,0 +1,40 @@
+.launch,.shareRow button,.controls button,.gameOverlay button,.findProjects{display:flex;align-items:center;gap:10px}
+.launch{letter-spacing:inherit;text-transform:uppercase;min-height:44px;color:var(--text)}
+.launch:hover,.shareRow button:hover,.shareRow [aria-pressed=true]{color:var(--cyan)}
+.footline{bottom:3.5%}
+.arcade{width:min(100%,790px,95svh);min-width:0}
+.arcade h2{font-size:clamp(2rem,5vw,4rem);text-transform:none;font-weight:650;letter-spacing:-.06em}
+.arcade small,.hud{color:var(--cyan);font:600 .84rem monospace}
+.hud{padding:14px 0;color:var(--sub)}
+.playfield{position:relative;isolation:isolate;background:radial-gradient(circle at 50% 37%,#ffda80 0 13%,transparent 13.2%),radial-gradient(ellipse at 50% 40%,#ff7739,#882744 35%,#160e2b 68%);overflow:hidden;border-radius:10px}
+.playfield:before{position:absolute;content:'';inset:27% 0 0;z-index:-1;background:url('/ridges.webp') center top/100% 70% no-repeat,linear-gradient(transparent 20%,#100a19 45%)}
+.playfield canvas{width:100%;height:auto;display:block;touch-action:none}
+.gameOverlay{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(#09041211,#090412d6 65%);color:white}
+.gameOverlay strong{font-size:clamp(1.25rem,4vw,2.2rem);letter-spacing:-.04em;text-shadow:0 2px 12px #000}
+.gameOverlay button{background:#ff9259;color:#160c09;padding:11px 24px;border-radius:40px;font-weight:650}
+.controls{display:flex;gap:10px;margin:15px 0}
+.controls button{flex:1;justify-content:center;border:1px solid var(--edge);padding:12px 4px;touch-action:manipulation}
+.controls button:active{color:var(--cyan)}
+.arcade p{font-size:.95rem;color:var(--sub)}
+dialog:has(.arcade) .viewer{padding:72px 5% 22px}
+.gallery article{position:relative}
+.favorite{position:absolute;right:12px;top:12px;background:#080912df;color:white;border-radius:50%;display:grid;place-items:center;width:44px;height:44px}
+.favorite[aria-pressed=true]{color:#ff9367}
+.findProjects{margin:32px 0 0;border-bottom:1px solid var(--edge);color:var(--muted)}
+.findProjects small{white-space:nowrap}
+.findProjects input[type=search]:not([hidden]){border:0;padding:12px 0;color:var(--text);min-width:0}
+.shareRow{margin-top:18px;display:flex;gap:22px}
+.shareRow button{padding:9px 0}
+.filters{flex-wrap:wrap;row-gap:9px}
+@media(max-width:1050px){#work .title{flex-direction:column;align-items:flex-start;gap:22px}}
+@media(max-width:767px){
+ .footline{gap:9px;bottom:1.75%}.footline a,.launch{gap:4px;letter-spacing:.025em}
+ .filters{column-gap:13px}.filters button{font-size:.71rem}
+ .arcade p{font-size:.85rem}
+}
+@media(max-width:365px){.footline a:last-child,.footline span:last-of-type{display:none}}
+.playfield:before{background-size:100% 100%,auto}
+.arcade{width:min(100%,790px,max(470px,calc((100svh - 356px)*1.52)))}
+.arcade h2{font-size:clamp(2rem,5svh,3.4rem)}
+.arcade .hud{color:var(--text)}
+@media(max-width:767px){.arcade{width:100%}.footline .launch{white-space:nowrap}}
