@@ -14,6 +14,8 @@ import './studio.css'
 import './sunset.css'
 import './arcade.css'
 import './refresh.css'
+import './landscape.css'
+import {projects} from './content'
 
 const themes=['sunset','mono','midnight','light']
 const links=[['home','Home'],['work','Projects'],['about','About'],['skills','Skills'],['certificates','Certificates'],['contact','Contact']]
@@ -69,6 +71,21 @@ function Loading(){
  },[])
  return <div aria-hidden="true" className={'splash '+(shown?'':'done')}><img src="/jgb.svg" alt=""/><div><i style={{transform:'scaleX('+n/2+')'}}/></div></div>
 }
+function Spotlight(){
+ const picks=projects.slice(0,3)
+ const [index,setIndex]=useState(0)
+ const project=picks[index]
+ const change=(step:number)=>setIndex(i=>(i+step+picks.length)%picks.length)
+ return <aside className="spotlight" aria-label="Featured projects">
+  <a aria-live="polite" href={'?project='+project.title.toLowerCase().replaceAll(' ','-')+'#work'}>
+   <img key={project.title} src={project.image} alt=""/>
+   <div><small>Featured · 0{index+1} / 0{picks.length}</small>
+   <strong>{project.title} <ArrowUpRight size={16}/></strong></div>
+  </a>
+  <button aria-label="Previous featured project" onClick={()=>change(-1)}>‹</button>
+  <button aria-label="Next featured project" onClick={()=>change(1)}>›</button>
+ </aside>
+}
 function App(){
  const reduce=!!useReducedMotion()
  const [first]=useState(()=>{try{return !localStorage.getItem('jgb-seen')&&!location.hash}catch{return false}})
@@ -85,6 +102,7 @@ function App(){
    <p>Web Developer <em>/</em> Computer Science Graduate</p>
    <div className="links"><a className="primary magnetic" href="#work">View projects <ArrowDownRight size={19}/></a><a className="magnetic" href="#contact">Get in touch <ArrowUpRight size={17}/></a></div>
   </div>
+  <Spotlight/>
   <div className="footline line"><a href="#work"><ArrowDown size={15}/>Scroll to explore</a><span/><Arcade/><span/><a href="https://github.com/jhon-guiller-barenio" rel="noopener noreferrer" target="_blank">GitHub <ArrowUpRight size={15}/></a></div>
  </section>
  <Projects/><About/><Contact/>
