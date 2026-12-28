@@ -8,6 +8,8 @@ export const certificates=[
  {title:'Graphics Design',file:''}
 ]
 export const projects=[
+ {"title":"BizFlow","type":"Web","image":"/bizflow.svg","tag":"Retail management & delivery","url":"https://bizflow-retail.vercel.app/","description":"I built BizFlow so independent shops can manage online orders and in-store sales together. Owners can list products or services, track stock and accept QR payments. During delivery, customers and riders can choose to share their live locations."},
+ {"title":"Elite Billiards Pro","type":"Games","image":"/billiards.svg","tag":"Browser pool simulator","url":"","description":"A browser pool game with a computer opponent, local doubles and timed challenges. Drag across the felt to aim, set the power and release to shoot. Adjustable guides help players see where the cue ball will go after contact."},
  {title:'Tongits Club',type:'Games',image:'/tongits.svg',tag:'Filipino card game',url:'https://tongitsgame1.vercel.app/',description:'A browser version of Tongits, a Filipino card game. Players draw and discard cards, looking for sets of the same rank or runs in the same suit. A dedicated meld area gives players a place to lay down those combinations.'},
  {title:'Chessroom',type:'Games',image:'/chess.png',tag:'Multiplayer chess',url:'https://chessroom-source.vercel.app/',description:'Two friends can start a chess match by choosing a time limit and sharing a private room link. The board sits beside the match status and move history, so players can check the last move without leaving the game.'},
  {title:'BlueLedger',type:'Web',image:'/blueledger.svg',tag:'Personal finance dashboard',url:'https://blueledger-application.vercel.app/',description:'A personal finance dashboard for tracking income and expenses in Philippine pesos. Users can assign each transaction to an account and category, add a note for context, and export their records for review.'},
@@ -24,6 +26,7 @@ export const tracks=[
 ]
 
 export const projectNotes:Record<string,{features:string[],tech?:string,repo?:string}>={
+ "BizFlow":{"features":["Online storefronts","Point of sale and inventory","Opt-in GPS tracking"],"tech":"Next.js · TypeScript · SQLite · Vercel"},"Elite Billiards Pro":{"features":["8-ball and 9-ball","Local doubles","Custom cues"],"tech":"React · TypeScript · Three.js","repo":"https://github.com/jhon-guiller-barenio/Billiards-updated"},
  'VERSA Learning':{features:['English lessons','Everyday phrases','Guided practice']},
  'Tongits Club':{features:['Draw and discard','Sets and runs','Meld area']},
  'Chessroom':{features:['Private invitation links','Adjustable game clock','Move history']},

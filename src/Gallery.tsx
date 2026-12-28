@@ -87,7 +87,7 @@ export function Projects(){
     <ul>{projectNotes[item.title].features.map(f=><li key={f}>{f}</li>)}</ul>
     {projectNotes[item.title].tech&&<small>{projectNotes[item.title].tech}</small>}
     {projectNotes[item.title].repo&&<a className="action" href={projectNotes[item.title].repo}>GitHub repo</a>}
-    {item.url?<a href={item.url} target="_blank" rel="noopener noreferrer" className="action">Open live project</a>:<small>Physical prototype</small>}
+    {item.url?<a href={item.url} target="_blank" rel="noopener noreferrer" className="action">Open live project</a>:item.type==="Hardware"?<small>Physical prototype</small>:null}
     <div className="shareRow"><button aria-pressed={saved.includes(item.title)} onClick={()=>favorite(item.title)}><Heart size={17} fill={saved.includes(item.title)?'currentColor':'none'}/>{saved.includes(item.title)?'Saved':'Save'}</button>
     <button onClick={()=>share(item)}><Link2 size={18}/>Copy link</button></div>
     <div role="status">{copy.startsWith('http')?<input readOnly aria-label="Project link" value={copy} onFocus={e=>e.target.select()}/>:copy}</div></div></motion.div>
