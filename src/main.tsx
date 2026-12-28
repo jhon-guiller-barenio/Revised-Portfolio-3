@@ -1,111 +1,275 @@
-import {useEffect,useState,useRef} from 'react'
-import {createRoot} from 'react-dom/client'
-import {MotionConfig,useReducedMotion} from 'framer-motion'
-import {Sun,Moon,Eclipse,Menu,X,Orbit,ArrowDownRight,ArrowUpRight,ArrowDown} from 'lucide-react'
-import {Player} from './Player'
-import Arcade from './Arcade'
-import Horizon from './Horizon'
-import {Effects} from './Effects'
-import {Projects,About} from './Gallery'
-import Contact from './Contact'
-import '@fontsource-variable/space-grotesk'
-import './style.css'
-import './studio.css'
-import './sunset.css'
-import './arcade.css'
-import './refresh.css'
-import './landscape.css'
-import {projects} from './content'
+import { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowUpRight,
+  ArrowDownRight,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  Github,
+  Command,
+  Search,
+} from "lucide-react";
+import { projects, social } from "./content";
+import { Player } from "./Player";
+import Arcade from "./Arcade";
+import Contact from "./Contact";
+import { Projects, About, Modal, slug } from "./Gallery";
+import "@fontsource-variable/space-grotesk";
+import "./site.css";
+import "./arcade.css";
 
-const themes=['sunset','mono','midnight','light']
-const links=[['home','Home'],['work','Projects'],['about','About'],['skills','Skills'],['certificates','Certificates'],['contact','Contact']]
-function Header(){
- const [active,set]=useState('home'),[theme,change]=useState(()=>{try{return Math.max(0,themes.indexOf(localStorage.getItem('theme')||''))}catch{return 0}})
- const menu=useRef<HTMLDialogElement>(null)
- useEffect(()=>{
-  document.documentElement.dataset.theme=themes[theme]
-  try{localStorage.setItem('theme',themes[theme])}catch{}
- },[theme])
- useEffect(()=>{
-  let progress=0
-  function scroll(){
-   let here='home'
-   for(const [id] of links)if(document.getElementById(id)!.getBoundingClientRect().top<innerHeight*.35)here=id
-   if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)here='contact'
-   set(here);document.querySelector('header')!.classList.toggle('solid',scrollY>35)
-   progress=Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))
-   document.documentElement.style.setProperty('--progress',String(progress))
-  }
-  const watch=new ResizeObserver(scroll);watch.observe(document.body)
-  scroll();window.addEventListener('scroll',scroll);return()=>{watch.disconnect();window.removeEventListener('scroll',scroll)}
- },[])
- const next='Switch to '+themes[(theme+1)%4]+' theme'
- const items=links.map(([id,label],i)=><a key={id} className="magnetic" aria-current={active===id?'location':undefined} href={'#'+id} style={{animationDelay:i*60+'ms'}} onClick={()=>menu.current?.close()}>{label}</a>)
- return <header><div className="frame line">
-  <a className="logo magnetic" href="#home" aria-label="JGB home"><img alt="" src="/jgb.svg"/></a>
-  <nav className="desktopNav">{items}</nav>
-  <div className="tools flex items-center">
-   <button aria-label={next} title={next} className="theme" onClick={()=>change((theme+1)%4)}>{[<Orbit/>,<Eclipse/>,<Moon/>,<Sun/>][theme]}</button>
-   <Player/><button className="hamburger" aria-label="Open navigation" onClick={()=>menu.current?.showModal()}><Menu/></button>
-  </div>
- </div>
- <dialog ref={menu} className="mobileNav" aria-label="Navigation" data-lenis-prevent>
- <button className="exit" aria-label="Close navigation" onClick={()=>menu.current?.close()}><X/></button>
- <nav>{items}</nav></dialog>
- </header>
+const sections = ["Home", "Work", "About", "Experience", "Contact"];
+function Header() {
+  const [theme, change] = useState(() => {
+    try {
+      return localStorage.getItem("theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
+  const [active, select] = useState("Home"),
+    [open, set] = useState(false),
+    [palette, show] = useState(false),
+    [query, type] = useState("");
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector("meta[name=theme-color]")
+      ?.setAttribute("content", theme === "dark" ? "#09090b" : "#f8f8f6");
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+  }, [theme]);
+  useEffect(() => {
+    const scroll = () =>
+      select(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 5
+          ? "Contact"
+          : sections
+              .filter(
+                (x) =>
+                  document
+                    .getElementById(x.toLowerCase())!
+                    .getBoundingClientRect().top <= 135,
+              )
+              .pop() || "Home",
+      );
+    function keys(e: KeyboardEvent) {
+      if (e.key === "Escape" && open) {
+        set(false);
+        toggle.current?.focus();
+      }
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === "k" &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        type("");
+        show(true);
+        set(false);
+      }
+    }
+    scroll();
+    addEventListener("scroll", scroll);
+    addEventListener("keydown", keys);
+    return () => {
+      removeEventListener("scroll", scroll);
+      removeEventListener("keydown", keys);
+    };
+  }, [open]);
+  const matches = [
+    ...sections.map((name) => [name, "#" + name.toLowerCase()]),
+    ...projects.map((p) => [p.title, "?project=" + slug(p) + "#work"]),
+  ].filter(([name]) => name.toLowerCase().includes(query.toLowerCase()));
+  return (
+    <header>
+      <div className="wrap top">
+        <a
+          className="logo"
+          href="#home"
+          aria-label="JGB home"
+          onClick={() => set(false)}
+        >
+          JGB<span>.</span>
+        </a>
+        <button
+          className="menu"
+          ref={toggle}
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => set(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav className={open ? "opened" : ""}>
+          {sections.map((s) => (
+            <a
+              key={s}
+              aria-current={active === s ? "location" : undefined}
+              onClick={() => set(false)}
+              href={"#" + s.toLowerCase()}
+            >
+              {s}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <button
+            className="cmd"
+            aria-label="Quick navigation"
+            aria-keyshortcuts="Control+k Meta+k"
+            onClick={() => {
+              type("");
+              show(true);
+            }}
+          >
+            <Command size={15} /> K
+          </button>
+          <button
+            aria-label={
+              "Use " + (theme === "dark" ? "light" : "dark") + " theme"
+            }
+            onClick={() => change(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? <Sun /> : <Moon />}
+          </button>
+          <Player />
+          <a href="#contact" className="talk" onClick={() => set(false)}>
+            Let’s talk <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </div>
+      {palette && (
+        <Modal label="Quick navigation" close={() => show(false)}>
+          <div className="palette">
+            <label>
+              <Search />
+              <input
+                autoFocus
+                type="search"
+                placeholder="Find a page or project"
+                aria-label="Find a page or project"
+                value={query}
+                onChange={(e) => type(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    e.currentTarget
+                      .closest(".palette")
+                      ?.querySelector("a")
+                      ?.click();
+                  }
+                }}
+              />
+            </label>
+            {matches.map(([title, href]) => (
+              <a key={href} href={href} onClick={() => show(false)}>
+                {title}
+                <ArrowUpRight />
+              </a>
+            ))}
+            {!matches.length && <p>No results</p>}
+          </div>
+        </Modal>
+      )}
+    </header>
+  );
 }
-function Loading(){
- const [n,tick]=useState(0),[shown,show]=useState(true)
- useEffect(()=>{
-  let live=true
-  const image=new Image();image.src='/ridges.webp'
-  const assets=[image.decode(),document.fonts.load('680 64px "Space Grotesk Variable"')]
-  const start=performance.now()
-  let timer=window.setTimeout(()=>show(false),1550)
-  Promise.allSettled(assets.map(p=>p.finally(()=>live&&tick(x=>x+1)))).then(()=>{
-   if(!live)return
-   clearTimeout(timer);timer=window.setTimeout(()=>show(false),Math.max(0,630-performance.now()+start))
-  })
-  try{localStorage.setItem('jgb-seen','1')}catch{}
-  return()=>{live=false;clearTimeout(timer)}
- },[])
- return <div aria-hidden="true" className={'splash '+(shown?'':'done')}><img src="/jgb.svg" alt=""/><div><i style={{transform:'scaleX('+n/2+')'}}/></div></div>
+function FormStudy() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    let dispose: (() => void) | undefined,
+      alive = true;
+    const canvas = ref.current!;
+    function activate() {
+      if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        window.WebGL2RenderingContext
+      )
+        import("./sculpture")
+          .then(({ mount }) => {
+            if (alive) dispose = mount(canvas);
+          })
+          .catch(() => {});
+    }
+    canvas.parentElement!.addEventListener("pointermove", activate, {
+      once: true,
+    });
+    return () => {
+      canvas.parentElement?.removeEventListener("pointermove", activate);
+      alive = false;
+      dispose?.();
+    };
+  }, []);
+  return (
+    <div className="formStudy" aria-hidden="true">
+      <div className="mesh">
+        <canvas ref={ref} />
+        <img
+          width="1260"
+          height="1020"
+          fetchPriority="high"
+          src="/knot.webp"
+          alt=""
+        />
+      </div>
+      <span>FIG. 01 &nbsp; / &nbsp; TORUS KNOT</span>
+      <i />
+      <i />
+      <i />
+      <i />
+    </div>
+  );
 }
-function Spotlight(){
- const picks=projects.slice(0,3)
- const [index,setIndex]=useState(0)
- const project=picks[index]
- const change=(step:number)=>setIndex(i=>(i+step+picks.length)%picks.length)
- return <aside className="spotlight" aria-label="Featured projects">
-  <a aria-live="polite" href={'?project='+project.title.toLowerCase().replaceAll(' ','-')+'#work'}>
-   <img key={project.title} src={project.image} alt=""/>
-   <div><small>Featured · 0{index+1} / 0{picks.length}</small>
-   <strong>{project.title} <ArrowUpRight size={16}/></strong></div>
-  </a>
-  <button aria-label="Previous featured project" onClick={()=>change(-1)}>‹</button>
-  <button aria-label="Next featured project" onClick={()=>change(1)}>›</button>
- </aside>
+function App() {
+  return (
+    <>
+      <a className="skip" href="#work">
+        Skip to work
+      </a>
+      <Header />
+      <main className="wrap" id="home">
+        <section className="hero">
+          <div className="intro">
+            <div className="available">Available for opportunities</div>
+            <h1>
+              Jhon Guiller
+              <br />
+              Barenio<span>.</span>
+            </h1>
+            <p className="role">
+              Web Developer &amp; Computer Science Graduate
+            </p>
+            <p>
+              I build web apps and games, from tools for running a shop to chess
+              rooms you can share with a friend.
+            </p>
+            <div className="buttons">
+              <a className="primary" href="#work">
+                Explore my work <ArrowDownRight />
+              </a>
+              <a href="#contact">
+                Get in touch <ArrowUpRight />
+              </a>
+            </div>
+            <div className="extras">
+              <a href={social[0].href}>
+                <Github size={17} /> GitHub
+              </a>
+              <Arcade />
+            </div>
+          </div>
+          <FormStudy />
+        </section>
+        <Projects />
+        <About />
+        <Contact />
+      </main>
+    </>
+  );
 }
-function App(){
- const reduce=!!useReducedMotion()
- const [first]=useState(()=>{try{return !localStorage.getItem('jgb-seen')&&!location.hash}catch{return false}})
- return <MotionConfig reducedMotion="user">
- <a href="#work" className="skip">Skip to projects</a>
- {first&&!reduce&&<Loading/>}
- <Effects reduce={reduce}/><Header/>
- <main className="frame" id="home">
- <section className="hero">
-  <Horizon reduce={reduce}/>
-  <div className="introBlock">
-   <div className="available">Available for opportunities</div>
-   <h1 aria-label="Jhon Guiller Barenio">{['Jhon Guiller','Barenio'].map(word=><span key={word}>{word.split('').map((letter,i)=><b key={i}>{letter===' '?' ':letter}</b>)}</span>)}</h1>
-   <p>Web Developer <em>/</em> Computer Science Graduate</p>
-   <div className="links"><a className="primary magnetic" href="#work">View projects <ArrowDownRight size={19}/></a><a className="magnetic" href="#contact">Get in touch <ArrowUpRight size={17}/></a></div>
-  </div>
-  <Spotlight/>
-  <div className="footline line"><a href="#work"><ArrowDown size={15}/>Scroll to explore</a><span/><Arcade/><span/><a href="https://github.com/jhon-guiller-barenio" rel="noopener noreferrer" target="_blank">GitHub <ArrowUpRight size={15}/></a></div>
- </section>
- <Projects/><About/><Contact/>
- </main></MotionConfig>
-}
-createRoot(document.getElementById('root')!).render(<App/>)
+createRoot(document.getElementById("root")!).render(<App />);
