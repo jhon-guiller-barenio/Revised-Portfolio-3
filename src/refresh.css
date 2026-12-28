@@ -1,0 +1,61 @@
+/* A framed landscape with a compact type scale. */
+.frame{width:92%;max-width:1440px}
+header .frame,.solid .frame{height:78px}
+header:not(.solid){background:var(--bg)}
+.logo{width:62px}
+.desktopNav a,.tools .music{font-size:.87rem}
+.desktopNav a[aria-current]{color:var(--cyan)}
+main.frame{padding-top:82px}
+.hero{min-height:clamp(565px,calc(92svh - 82px),840px);padding:60px 5.3% 112px}
+.horizon{inset:0 0 78px;border-radius:26px;outline:1px solid color-mix(in srgb,var(--text) 13%,transparent);outline-offset:-1px}
+.horizon:after{background:linear-gradient(90deg,#0d0d13f2,#110e14ab 36%,transparent 68%),linear-gradient(0deg,#09090c69,transparent 28%)}
+.sunset{width:min(23vw,36svh,340px);top:48%}
+.hero h1,.hero h1 span:nth-child(n){font-size:clamp(3rem,5.3vw,5rem);line-height:1.02;letter-spacing:-.06em;font-weight:610}
+.available{font:500 .81rem/1.5 'Space Grotesk Variable',sans-serif;letter-spacing:.01em;text-transform:none;margin-bottom:21px}
+.available:before{height:7px;width:7px;background:var(--cyan)}
+.introBlock p{font-size:clamp(.93rem,1.2vw,1.1rem);margin:19px 0 30px;line-height:1.5}
+.links{font-size:.92rem;gap:14px}
+.links a,.links .primary{padding:0 20px;height:46px;gap:14px;border-radius:12px}
+.links a:not(.primary){border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.footline{inset:auto 0 17px;gap:18px;font-size:.7rem;letter-spacing:.08em}
+.section{padding-block:clamp(52px,6vw,95px)}
+.section h2,.detail h2,.arcade h2{font-size:clamp(1.95rem,3.35vw,3.25rem);line-height:1.1;letter-spacing:-.048em}
+.contact h2{font-size:clamp(2.1rem,5vw,4.7rem)}
+.section .lead,.detail p{font-size:clamp(1.05rem,1.35vw,1.32rem);line-height:1.56}
+.credentials>*,.email,.skills button{font-size:clamp(1rem,1.35vw,1.3rem)}
+.skillNote strong{font-size:clamp(1.35rem,2.1vw,2rem)}
+.project strong{font-size:clamp(1.23rem,1.75vw,1.75rem)}
+.gallery{margin-top:36px;gap:48px 2.5vw}
+.preview,.coast,.portrait{border-radius:16px}
+.project .line{margin-top:14px}
+@media(max-width:950px){
+ .introBlock p{max-width:none}
+ .introBlock em{display:block;height:0;overflow:hidden}
+ .introBlock p:first-line{font-weight:600}
+}
+@media(max-width:767px){
+ header .frame,.solid .frame{height:65px}
+ main.frame{padding-top:68px}
+ .logo{width:52px}
+ .hero{padding:35px 5% 0;min-height:clamp(604px,calc(100svh - 68px),770px)}
+ .horizon{border-radius:19px;bottom:64px}
+ .introBlock{margin:0;width:100%}
+ .available{font-size:.76rem;margin-bottom:16px}
+ .hero h1,.hero h1 span:nth-child(n){font-size:clamp(2rem,10.9vw,3.2rem);line-height:1.03}
+ .introBlock p{font-size:clamp(.84rem,3.65vw,1rem);margin:15px 0 20px;max-width:none}
+ .introBlock em{display:inline;height:auto;overflow:visible}
+ .introBlock p:first-line{font-weight:inherit}
+ .links{font-size:clamp(.77rem,3.55vw,.91rem);gap:9px}
+ .links a,.links .primary{height:43px;padding:0 12px;gap:7px}
+ .footline{bottom:10px;gap:8px;font-size:.61rem;letter-spacing:.025em}
+ .footline a,.footline .launch{gap:5px}
+ .sunset{top:73%;width:min(43vw,22svh)}
+ .horizon:after{background:linear-gradient(180deg,#0c0b10 0%,#0c0b10b8 43%,transparent 68%)}
+ .gallery{gap:36px}
+}
+@media(max-width:370px){
+ .links a,.links .primary{padding:0 9px;gap:4px}
+ .footline a:first-child{font-size:0;gap:0}
+ .introBlock p{max-width:22ch}
+ .introBlock em{display:block;height:0;overflow:hidden}
+}

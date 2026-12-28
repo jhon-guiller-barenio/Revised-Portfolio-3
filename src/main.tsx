@@ -13,6 +13,7 @@ import './style.css'
 import './studio.css'
 import './sunset.css'
 import './arcade.css'
+import './refresh.css'
 
 const themes=['sunset','mono','midnight','light']
 const links=[['home','Home'],['work','Projects'],['about','About'],['skills','Skills'],['certificates','Certificates'],['contact','Contact']]
