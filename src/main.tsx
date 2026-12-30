@@ -217,7 +217,7 @@ function App() {
               <path d="M2 10Q67 -1 157 5Q111 4 90 10" stroke="#f56327" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg></span><span>.</span></h1>
             <p className="role">Full Stack Developer &amp; Computer Science graduate</p>
-            <p>I build web apps for running a shop, tracking expenses and playing a round of pool with friends.</p>
+            <p>I design interfaces and build the APIs and databases behind them. I built BizFlow so shop owners can manage online orders, in-store sales, and inventory in one place.</p>
             <div className="buttons">
               <a className="primary" href="#work">View projects <ArrowDownRight /></a>
               <a href="#contact">Get in touch <ArrowUpRight/></a>
