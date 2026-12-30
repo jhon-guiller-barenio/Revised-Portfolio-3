@@ -17,7 +17,10 @@ import {
 } from "lucide-react";
 import { tracks } from "./content";
 import { audioEnergy } from "./signal";
-type Song = (typeof tracks)[number];
+type Song = (typeof tracks)[number] & {artist?:string};
+function preference(key:string) {
+  try {return localStorage.getItem("jgb-"+key)==="true"} catch {return false}
+}
 function time(n: number) {
   return Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
 }
@@ -44,10 +47,10 @@ export function Player() {
   const [songs, update] = useState<Song[]>(tracks),
     [index, set] = useState(0),
     [playing, play] = useState(false),
-    [muted, mute] = useState(false),
+    [muted, mute] = useState(()=>preference("muted")),
     [error, warn] = useState("");
-  const [random, shuffle] = useState(false),
-    [repeat, loop] = useState(false),
+  const [random, shuffle] = useState(()=>preference("shuffle")),
+    [repeat, loop] = useState(()=>preference("repeat")),
     [position, seek] = useState(0),
     [total, length] = useState(0);
   const [volume, level] = useState(() => {
@@ -60,6 +63,12 @@ export function Player() {
       return 0.45;
     }
   });
+  useEffect(()=>{
+    try {
+      for (const [name,value] of Object.entries({shuffle:random,repeat,muted}))
+        localStorage.setItem("jgb-"+name,String(value))
+    } catch {}
+  },[random,repeat,muted])
   const full = mode === "full",
     current = songs[index];
   useEffect(() => {
@@ -173,15 +182,13 @@ export function Player() {
     const handle = e.currentTarget;
     handle.setPointerCapture(e.pointerId);
     handle.onpointermove = (p) => {
-      const origin = panel.current!.getBoundingClientRect();
+
       box.style.right = "auto";
       box.style.left =
-        Math.max(8, Math.min(innerWidth - r.width - 8, p.clientX - dx)) -
-        origin.left +
+        Math.max(8, Math.min(innerWidth - r.width - 8, p.clientX - dx)) +
         "px";
       box.style.top =
-        Math.max(8, Math.min(innerHeight - r.height - 8, p.clientY - dy)) -
-        origin.top +
+        Math.max(8, Math.min(innerHeight - r.height - 8, p.clientY - dy)) +
         "px";
     };
     handle.onlostpointercapture = () => (handle.onpointermove = null);
@@ -193,7 +200,7 @@ export function Player() {
     const ctx = wave.current?.getContext("2d"),
       a = graph.current?.a;
     if (
-      !a ||
+      !ctx || !a ||
       !playing ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
@@ -210,8 +217,8 @@ export function Player() {
       ctx?.clearRect(0, 0, 300, 48);
       if (ctx)
         ctx.fillStyle = getComputedStyle(
-          document.documentElement,
-        ).getPropertyValue("--cyan");
+          ctx.canvas,
+        ).color;
       for (let i = 0; i < 75; i++) {
         const h = Math.abs(data[i * 6] - 128);
         power += h;
@@ -289,7 +296,7 @@ export function Player() {
               }
             />
             <div>
-              <small>{current.genre}</small>
+              <small>{current.artist || current.genre}</small>
               <h3 aria-live="polite" title={current.name}>
                 {current.name}
               </h3>
@@ -297,6 +304,7 @@ export function Player() {
           </div>
           {full && (
             <>
+              <div className="waveform">
               <canvas
                 className={playing ? "" : "quiet"}
                 ref={wave}
@@ -304,6 +312,8 @@ export function Player() {
                 height="48"
                 aria-hidden="true"
               />
+              {!playing && <span aria-hidden="true">{Array.from({length:58},(_,i)=><i key={i} style={{height:4+Math.round(28*Math.abs(Math.sin(i*.23)*Math.cos(i*.87)))}}/>)}</span>}
+              </div>
               <input
                 aria-label="Seek"
                 type="range"
@@ -410,7 +420,8 @@ export function Player() {
                   const more = Array.from(e.target.files || []).map((f) => {
                     const src = URL.createObjectURL(f);
                     urls.current.push(src);
-                    return { src, name: f.name, genre: "On device" };
+                    const parts = f.name.replace(/\.[^.]+$/, "").split(" - ");
+                    return { src, name: parts.length>1 ? parts.slice(1).join(" - "):f.name, artist:parts.length>1?parts[0]:undefined, genre: "On device" };
                   });
                   update([...songs, ...more]);
                   expand(true);
@@ -440,3 +451,4 @@ export function Player() {
     </div>
   );
 }
+

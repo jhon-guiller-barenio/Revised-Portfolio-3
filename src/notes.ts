@@ -1,0 +1,17 @@
+// Portfolio copy is grounded in the existing project descriptions and feature lists.
+const notes:Record<string,[string,string,string,string,string]> = {
+ BizFlow:["Independent shop owners and order staff","Storefront, inventory and order management","The customer menu and staff queue show different views of the same order. A shared stock count lets a cashier and an online customer shop from the same inventory.","A sale is easier to trace when the order, payment and stock change stay together.","Café Noir"],
+ "Elite Billiards Pro":["Casual players and friends sharing a screen","Browser gameplay and aiming controls","One drag sets the direction and strength of the shot. The aiming guide shows the expected contact path before release.","Showing the path before a shot teaches the controls without interrupting the game.","Chessroom"],
+ "Tongits Club":["Players learning and practicing Tongits","Card interactions and meld management","The hand and meld area are separate. Moving a set out of the hand makes it clear which cards remain available to discard.","The position of a card can communicate its state more clearly than a label.","Chessroom"],
+ Chessroom:["Friends playing timed chess matches","Private room flow and match interface","A room link brings both players into the same match. The clock and move history stay next to the board.","Players need to check the last move without losing sight of the clock.","Tongits Club"],
+ BlueLedger:["People tracking personal spending in pesos","Transaction entry, account summaries and export","Categories describe what the money went toward. Accounts record where it came from. Preserving both makes exports useful outside the app.","A transaction needs enough context to make sense after the dashboard is closed.","BizFlow"],
+ "VERSA Learning":["English learners practicing everyday phrases","Lesson navigation and guided practice","Practice sits alongside each grammar topic so a learner can try a rule while the example is still fresh.","The next exercise should be easy to find from the explanation that prepares someone for it.","SakuraSound"],
+ "Café Noir":["Café customers and staff","Menu browsing and staff dashboard","Customers see the drinks first. Staff use a separate workspace to manage the site.","The same menu needs different controls for someone choosing a drink and someone editing it.","BizFlow"],
+ SakuraSound:["Listeners looking for anime themes","Search and persistent playback","The player stays mounted when search results change. A listener can explore another title without restarting the current track.","Browse state and playback state have different lifetimes.","VERSA Learning"],
+ "Invoker Lab":["Players practicing keyboard sequences","Keyboard input and practice feedback","A training target gives immediate feedback after a sequence, leaving the controls ready for the next attempt.","Repeated practice works best when feedback leaves the keyboard available.","Elite Billiards Pro"],
+ "Arduino Smart Fan":["People controlling airflow in a room","Sensor integration and fan control","The LM35 sends temperature readings to the Arduino. The motor driver changes fan speed while the LCD provides local feedback and Bluetooth supports remote input.","A visible reading helps explain why the motor changed speed.","BizFlow"]
+}
+export function fieldNotes(name:string){
+ const [audience,role,decision,lesson,related]=notes[name]
+ return {audience,role,decision,lesson,related}
+}

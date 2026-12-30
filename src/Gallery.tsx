@@ -1,3 +1,4 @@
+import {fieldNotes} from "./notes";
 import { study } from "./studies";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
@@ -73,7 +74,7 @@ function projectLink(p?: Project) {
   return url.href;
 }
 const tour = [
-  {name:"Dashboard", icon:Monitor, url:"/retail.webp", description:"See daily sales, stock levels and recent orders in one place, whether customers shop online or at the counter."},
+  {name:"Dashboard", icon:Monitor, url:"/retail.webp", description:"One workspace for a shop’s online orders and counter sales. Owners can check stock, review payments and follow deliveries."},
   {name:"Storefront", icon:Smartphone, url:"/shop.webp", description:"Customers can browse the menu on their phone, choose items and place an order for pickup or delivery."},
   {name:"Orders", icon:ClipboardList, url:"/orders.webp", description:"Store staff can check incoming orders and update their status from preparation through pickup or delivery."}
 ];
@@ -97,8 +98,12 @@ function Spotlight({open, saved, favorite}: {open:(index:number)=>void; saved:bo
       </div>
     </div>
     <button className="tourImage" aria-label="Preview BizFlow" onClick={()=>open(slide)}>
-      <img key={current.url} className={slide===1?"portrait":"wide"} src={current.url} alt={current.name+" preview"}/>
-      {slide===0 && <img className="handset" src="/shop.webp" alt=""/>}
+      <svg className="rings" preserveAspectRatio="none" viewBox="0 0 600 400" aria-hidden="true">{Array.from({length:16},(_,i)=><ellipse key={i} cx="335" cy="282" rx={60+i*25} ry={45+i*18} fill="none" stroke="#ceffde33"/>)}</svg>
+      <picture key={current.url}>
+        {slide!==1 && <source type="image/avif" media="(max-width: 760px) and (max-resolution: 2dppx)" srcSet={current.url.replace(".webp","-sm.avif")}/>}
+        <img className={slide===1?"portrait":"wide"} src={current.url} alt={current.name+" preview"}/>
+      </picture>
+      {slide===0 && <picture><source type="image/avif" media="(max-width: 760px)" srcSet="/shop-sm.avif"/><img className="handset" src="/shop.webp" alt=""/></picture>}
     </button>
     <button className="starSave" aria-label="Save BizFlow" aria-pressed={saved} onClick={favorite}>
       <Heart size={18} fill={saved?"currentColor":"none"}/>
@@ -183,6 +188,8 @@ export function Projects() {
   }
   // Removing the current favorite should leave its case study readable.
   const sequence = item && !visible.includes(item) ? [item, ...visible] : visible;
+  const notes = item ? fieldNotes(item.title) : null;
+  const related = projects.find(p=>p.title===notes?.related);
   const position = item ? sequence.indexOf(item) : 0;
   const step = (d: number) => {
     if (item && sequence.length > 1)
@@ -361,7 +368,7 @@ export function Projects() {
           </article>
         ))}
       </div>
-      {item && (
+      {item && notes && (
         <Modal onKeyDown={event=>{
             if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
             if(event.key==="ArrowLeft" || event.key==="ArrowRight"){
@@ -391,8 +398,16 @@ export function Projects() {
                 <p>{item.description}</p>
                 <h3>Development challenge</h3>
                 <p>{study(item.title).challenge}</p>
+                <h3>Design decision</h3>
+                <p>{notes.decision}</p>
+                <h3>Takeaway</h3>
+                <p>{notes.lesson}</p>
               </div>
               <div>
+                <h3>Who it’s for</h3>
+                <p>{notes.audience}</p>
+                <h3>My contribution</h3>
+                <p>{notes.role}</p>
                 <h3>Features</h3>
                 <ul>
                   {study(item.title).features.map((f) => (
@@ -402,6 +417,9 @@ export function Projects() {
 
               </div>
             </div>
+            {related && <div className="moreWork"><small>Related project</small>
+              <button onClick={()=>select(related)}>{related.title} <ArrowUpRight size={16}/></button>
+            </div>}
             <div className="actions">
               {item.url && (
                 <a
@@ -583,6 +601,7 @@ export function About() {
     </>
   );
 }
+
 
 
 

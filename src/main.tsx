@@ -21,6 +21,7 @@ import { Projects, About, Modal, slug } from "./Gallery";
 import "@fontsource-variable/space-grotesk";
 import "./site.css";
 import "./arcade.css";
+import "./edition.css";
 
 const sections = ["Home", "Work", "About", "Experience", "Contact"];
 function Header() {
@@ -40,13 +41,15 @@ function Header() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector("meta[name=theme-color]")
-      ?.setAttribute("content", theme === "dark" ? "#191917" : "#faf9f5");
+      ?.setAttribute("content", theme === "dark" ? "#101011" : "#f8f7f4");
     try {
       localStorage.setItem("theme", theme);
     } catch {}
   }, [theme]);
   useEffect(() => {
-    const scroll = () =>
+    const scroll = () => {
+      const distance = document.documentElement.scrollHeight-innerHeight;
+      document.documentElement.style.setProperty("--read",String(distance>0?Math.max(0,Math.min(1,scrollY/distance)):0));
       select(
         scrollY + innerHeight >= document.documentElement.scrollHeight - 5
           ? "Contact"
@@ -59,6 +62,12 @@ function Header() {
               )
               .pop() || "Home",
       );
+    };
+    function outside(e:Event) {
+      if (open && !(e.target as Element).closest("#sections,.menu")) set(false)
+    }
+    document.addEventListener("pointerdown",outside)
+    document.addEventListener("focusin",outside)
     function keys(e: KeyboardEvent) {
       if (e.key === "Escape" && open) {
         set(false);
@@ -76,9 +85,13 @@ function Header() {
       }
     }
     scroll();
-    addEventListener("scroll", scroll);
+    addEventListener("scroll", scroll, {passive:true});
+    const size = new ResizeObserver(scroll); size.observe(document.body);
     addEventListener("keydown", keys);
     return () => {
+      document.removeEventListener("pointerdown",outside)
+      document.removeEventListener("focusin",outside)
+      size.disconnect();
       removeEventListener("scroll", scroll);
       removeEventListener("keydown", keys);
     };
@@ -89,6 +102,7 @@ function Header() {
   ].filter(([name]) => name.toLowerCase().includes(query.toLowerCase()));
   return (
     <header>
+      <div className="readLine" aria-hidden="true"/>
       <div className="wrap top">
         <a
           className="logo"
@@ -102,12 +116,12 @@ function Header() {
           className="menu"
           ref={toggle}
           aria-label="Toggle navigation"
-          aria-expanded={open}
+          aria-controls="sections" aria-expanded={open}
           onClick={() => set(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav className={open ? "opened" : ""}>
+        <nav id="sections" className={open ? "opened" : ""}>
           {sections.map((s) => (
             <a
               key={s}
@@ -158,6 +172,11 @@ function Header() {
                 value={query}
                 onChange={(e) => type(e.target.value)}
                 onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    show(false);
+                    return;
+                  }
                   if (e.key === "Enter") {
                     e.preventDefault();
                     e.currentTarget
@@ -196,10 +215,11 @@ function App() {
               <path d="M2 10Q67 -1 157 5Q111 4 90 10" stroke="#f56327" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg></span><span>.</span></h1>
             <p className="role">Web developer &amp; Computer Science graduate</p>
-            <p>I build tools for small businesses and games you can play with friends, right in your browser.</p>
+            <p>I build web apps for running a shop, tracking expenses and playing a round of pool with friends.</p>
             <div className="buttons">
               <a className="primary" href="#work">View projects <ArrowDownRight /></a>
-              <a href={social[0].href}><Github size={17} /> GitHub</a>
+              <a href="#contact">Get in touch <ArrowUpRight/></a>
+              <a aria-label="GitHub" className="gitLink" href={social[0].href}><Github size={17} /> GitHub</a>
             </div>
           </div>
           <div className="machine"><Arcade /></div>
@@ -212,6 +232,7 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
 
 
 

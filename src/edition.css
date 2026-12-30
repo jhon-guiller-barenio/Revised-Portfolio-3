@@ -1,0 +1,153 @@
+:root,:root[data-theme=light] {
+ --bg:#f8f7f4; --panel:#fff; --raised:#eeece8; --text:#171717; --sub:#525252;
+ --muted:#615e58; --edge:#e3e1db;--orange:#ff632e;--accent:#a0380d;
+ --radius:16px;--space:8px;--lift:0 3px 0 var(--edge);--ease:190ms ease;
+ color-scheme:light
+}
+:root[data-theme=dark] {
+ --bg:#101011;--panel:#19191c;--text:#f5f5f5;--sub:#b5b5bd;--muted:#afafb7;--edge:#303035;
+ --orange:#ff855a;--accent:#ff855a;--raised:#26262b;color-scheme:dark
+}
+.readLine {position:absolute;inset:auto 0 -1px;height:2px;background:var(--orange);transform-origin:left;transform:scaleX(var(--read,0))}
+header, .mixer {transition:background-color var(--ease)}
+.top {height:72px}
+.hero {grid-template-columns:51% 46%;padding:48px 0 42px}
+.machine {max-width:510px}
+.intro .available {letter-spacing:.005em;gap:11px}
+.intro h1 {font-size:clamp(36px,3.64vw,51px);margin:20px 0 16px}
+.intro .role {font-size:clamp(16px,1.45vw,19px);letter-spacing:-.025em}
+.intro p {max-width:43ch}
+.buttons {gap:10px;flex-wrap:wrap}
+.buttons a,.talk {min-height:44px}
+.buttons a.gitLink {border:none;padding:0 9px}
+.switch {position:absolute;left:38.8%;top:60.6%;width:10%;aspect-ratio:1;min-width:32px;translate:-50% -50%;border-radius:50%}
+.switch:hover,.switch:focus-visible {box-shadow:inset 0 0 0 2px var(--orange)}
+.asleep .powerLight {fill:#9d9686}
+.desk .sleep,.desk.asleep .desktop :is(.face,.raceScreen) {opacity:0}
+.desk.asleep .sleep {opacity:1}
+.desk .sleep,.desk .raceScreen,.desk .face {transition:opacity var(--ease),transform .15s ease-out}
+.machine .launch {bottom:1%;right:-1%;background:var(--panel);min-height:44px;padding:8px 16px}
+.grid .spotlight {border-radius:var(--radius);min-height:368px}
+.tourImage:after {background:none;box-shadow:none}
+.tourImage .rings {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tourImage .wide {width:77%}
+.grid article:not(.spotlight) {box-shadow:var(--lift);content-visibility:auto;contain-intrinsic-size:auto 556px}
+.grid article:not(.spotlight):nth-child(2n) {animation-delay:60ms}
+.grid article,.tourImage img {animation:none}
+.grid .summary .actions {gap:4px 12px}
+.split,.contactGrid {content-visibility:auto;contain-intrinsic-size:auto 440px}
+#experience {contain-intrinsic-size:auto 780px}
+.byline {margin:15px 0 0;color:var(--muted);font-size:14px}
+.caseBody h3,.split h3 {font-size:21px}
+.moreWork {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 clamp(16px,3vw,36px) 24px}
+.moreWork button {border:1px solid var(--edge);border-radius:30px;padding:10px 14px;font-size:14px}
+.moreWork small {margin-right:8px}
+.mixer {box-shadow:0 12px 45px #1113;border-radius:var(--radius);padding:12px 16px;max-height:calc(100dvh - 88px)}
+.mixer .grip {margin-right:auto}
+.mixer .now {padding:12px 0;gap:14px}
+.mixer .album {flex:none;width:68px;position:relative;box-shadow:0 2px 5px #0005;filter:hue-rotate(var(--hue));background:repeating-radial-gradient(#17171a 0 2px,#37373c 2px 3px)}
+.album:before {content:"";position:absolute;inset:26%;background:linear-gradient(140deg,#ff7338 55%,#ffbb65 55%);border-radius:50%}
+.album:after {content:"";position:absolute;inset:46%;background:#222;border-radius:50%}
+.mixer canvas {display:block;background:#161619;color:#ff8952;border-radius:8px}
+.mixer .timing {font:12px var(--mono)}
+.mixer .transport {margin:8px 0;justify-content:space-around}
+.transport .disc {background:var(--text);color:var(--bg);border-radius:50%;width:44px}
+.mixer input[type=range]{border:0;height:26px;margin:0;min-width:0}
+.mixer .song {text-align:left;overflow-wrap:anywhere;border-top:1px solid var(--edge)}
+.mixer .song small {white-space:nowrap}
+.mixer .songlist {max-height:24dvh;overflow:auto}
+.mixer .album.spin {animation:vinyl 5s linear infinite}
+@keyframes vinyl {to{transform:rotate(1turn)}}
+dialog:has(.arcade){border-radius:var(--radius);width:min(94vw,780px)}
+dialog:has(.arcade) .viewer {padding:24px;clear:none}
+.arcade {width:100%}
+.arcade h2 {font-size:clamp(23px,4vw,31px)}
+.arcade>.line:first-child {padding-right:42px}
+.arcade small {white-space:nowrap;font-size:12px}
+.arcade .settings,.settings>div,.milestones {display:flex;align-items:center;gap:4px}
+.settings {margin:10px 0 0}
+.settings>div {margin-right:auto}
+.settings button,.controls button {display:inline-flex;align-items:center;gap:6px;border-radius:10px;justify-content:center}
+.settings button {font-size:14px;min-height:42px;padding:0 12px}
+.settings button[aria-pressed=true] {background:var(--text);color:var(--bg)}
+.settings button:disabled {cursor:default}
+.settings svg {width:18px}
+.milestones {font:12px var(--mono);justify-content:space-between;padding-bottom:10px;color:var(--muted)}
+.milestones .earned {color:var(--accent)}
+.arcade .hud {padding:10px 0}
+.playfield canvas {max-height:47dvh;object-fit:contain}
+.gameOverlay {gap:10px;background:#120d24a6}
+.gameOverlay strong {font-size:clamp(19px,3vw,30px)}
+.gameOverlay button {background:#ff945c;color:#181514;display:flex;align-items:center;gap:8px;border-radius:32px;min-height:44px}
+.arcade p {font-size:14px}
+.viewer:fullscreen {background:var(--bg);overflow:auto}
+.viewer:fullscreen .arcade {max-width:920px;margin:auto}
+.viewer:fullscreen canvas {max-height:58dvh}
+@media(prefers-reduced-motion:no-preference){
+  .viewer:has(.arcade) {animation:boot .32s ease-out}
+  @keyframes boot {from{opacity:.15;transform:scale(.94)}}
+  button:active:not(.arcadeStart,.switch),.buttons a:active {transform:scale(.97)}
+  .desk:hover .road {animation:drive .65s ease infinite}
+  @keyframes drive {50%{translate:0 3px}}
+  @supports (animation-timeline:view()) {
+    .grid article:not(.spotlight),.split,.contactGrid {animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 18%}
+  }
+}
+@media(max-width:1050px){
+ .intro h1 {font-size:clamp(32px,4vw,42px)}
+ .buttons a {padding:0 12px}
+ .buttons {gap:6px}
+ .machine .launch {right:-4%;bottom:-5%}
+}
+@media(max-width:760px){
+ .top {height:60px}
+ .hero {grid-template-columns:minmax(0,1fr);padding:28px 0 22px;gap:16px}
+ .intro h1 {font-size:clamp(27px,8.3vw,36px);margin:13px 0 12px}
+ .intro .role {font-size:clamp(14px,3.8vw,17px)}
+ .buttons {gap:7px}
+ .buttons a {font-size:13px;padding:0 11px;gap:4px}
+ .buttons .gitLink {font-size:0;gap:0}
+ .machine {width:min(90%,340px)}
+ .machine .launch {right:-5%;bottom:0;font-size:12px;padding:6px 10px}
+ .mixer {right:4%;top:64px;padding:8px 12px}
+ .mixer .now {padding:6px 0}
+ .mixer .album {width:52px}
+ .arcade .settings button {padding:0 7px;font-size:13px}
+ dialog:has(.arcade) .viewer {padding:16px 12px}
+ .arcade>.line:first-child {gap:4px}
+ .milestones {font-size:11px}
+ .controls button {font-size:13px}
+ .grid article:not(.spotlight){contain-intrinsic-size:auto 435px}
+ .grid .spotlight {min-height:0}
+}
+@media(max-width:365px){
+ .buttons a {font-size:12px;padding:0 9px}
+ .buttons .gitLink {padding:0;font-size:0}
+ .arcade .settings button{font-size:12px;padding:0 5px}
+ .arcade small {font-size:10px}
+}
+.waveform {position:relative}
+.waveform span {position:absolute;inset:0;display:flex;justify-content:space-evenly;align-items:center}
+.waveform i {width:2px;background:#ffa17c;border-radius:1px}
+.tourImage .rings {mask-image:linear-gradient(90deg,transparent,#000 35%)}
+@media(max-width:760px){
+ .intro h1 {font-size:clamp(27px,8.3vw,36px)}
+ .tourImage .rings {mask-image:linear-gradient(transparent,#000 45%)}
+ .settings button {min-width:36px}
+ .arcade .hud {padding:8px 0}
+}
+.tourImage picture {display:contents}
+#work .views button,.grid article .save,.switcher button,.starSave {min-height:44px}
+@media(pointer:coarse){
+ .filters button,.tourControls button,.shots .actions button {min-height:44px}
+}
+@media(max-width:760px) {
+ .intro .buttons .gitLink {font-size:0}
+ .tourImage .handset {right:7%;bottom:6%}
+ .techList span {font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+ .plant {transform-origin:55px 157px;transition:rotate .35s ease}
+ .desktop:has(.plant:hover) .plant {rotate:-4deg}
+ .tourImage:hover .handset {transform:translateY(-9px)}
+}
