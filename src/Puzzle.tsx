@@ -1,3 +1,4 @@
+import {completion,dailyBoard,dailyKey,victory} from "./records"
 import {useEffect,useState} from "react"
 import {Heart,Sun,Moon,Cloud,Star,Zap,RotateCcw} from "lucide-react"
 const faces=[Heart,Sun,Moon,Cloud,Star,Zap]
@@ -17,20 +18,22 @@ function turn(mask:number,i:number){
  return mask
 }
 // Construct every board from a solved grid using legal moves.
-function board(){
+function board(day?:number){
+ const random=day===undefined?Math.random:dailyBoard(day)
  let bits=0
  while(bits.toString(2).split("1").length-1<6){
    const cells=Array.from({length:16},(_,i)=>i)
    bits=0
-   for(let i=0;i<5;i++)bits=turn(bits,cells.splice(Math.floor(Math.random()*cells.length),1)[0])
+   for(let i=0;i<5;i++)bits=turn(bits,cells.splice(Math.floor(random()*cells.length),1)[0])
  }
  return bits
 }
-export default function Puzzle({pairs}:{pairs:boolean}){
- const [deck,deal]=useState(shuffle),[lit,lights]=useState(board)
+export default function Puzzle({pairs,day}:{pairs:boolean;day?:number}){
+ const [deck,deal]=useState(shuffle),[lit,lights]=useState(()=>board(day))
  const [up,flip]=useState<number[]>([]),[found,keep]=useState<number[]>([])
  const [moves,count]=useState(0)
- const key=pairs?"jgb-pairs-best":"jgb-switch-best"
+ const daily=day!==undefined
+ const key=daily?dailyKey(day):pairs?"jgb-pairs-best":"jgb-switch-best"
  const [best,record]=useState(()=>{try{return Number(localStorage.getItem(key))||0}catch{return 0}})
  const remaining=lit.toString(2).split("1").length-1
  const won=pairs?found.length===12:!lit
@@ -47,19 +50,23 @@ export default function Puzzle({pairs}:{pairs:boolean}){
  },[won,moves,best,key])
  function pick(i:number){
    if(won)return
-   if(!pairs){lights(turn(lit,i));count(moves+1);return}
+   if(!pairs){
+     const next=turn(lit,i)
+     if(next===0){if(day!==undefined)completion(day,moves+1);else victory(2)}
+     lights(next);count(moves+1);return
+   }
    if(up.length===2||up.includes(i)||found.includes(i))return
    if(!up.length){flip([i]);return}
    count(moves+1)
-   if(deck[i]===deck[up[0]]){keep([...found,up[0],i]);flip([])}
+   if(deck[i]===deck[up[0]]){if(found.length===10)victory(1);keep([...found,up[0],i]);flip([])}
    else flip([...up,i])
  }
- function reset(){deal(shuffle());lights(board());flip([]);keep([]);count(0)}
+ function reset(){deal(shuffle());lights(board(day));flip([]);keep([]);count(0)}
  return <div className="puzzle">
-   <h3>{pairs?"Pocket Pairs":"Switchboard"}</h3>
-   <p>{pairs?"Find six matching pairs in as few turns as possible.":"Tap a square to switch it and its direct neighbors. Turn all the lights off."}</p>
+   <h3>{daily?"Daily Switchboard":pairs?"Pocket Pairs":"Switchboard"}</h3>
+   <p>{daily&&"Goal: five moves or fewer. "}{pairs?"Find six matching pairs in as few turns as possible.":"Tap a square to switch it and its direct neighbors. Turn all the lights off."}</p>
    <div className="stats"><span>{pairs?"Turns":"Moves"} {moves}</span><span>Best {best||"—"}</span>
-   <button onClick={reset}><RotateCcw size={15}/>New round</button></div>
+   <button onClick={reset}><RotateCcw size={15}/>{daily?"Retry":"New round"}</button></div>
    <div className={pairs?"tiles pairs":"tiles lights"}>
    {Array.from({length:pairs?12:16},(_,i)=>{
     const known=found.includes(i),shown=known||up.includes(i)

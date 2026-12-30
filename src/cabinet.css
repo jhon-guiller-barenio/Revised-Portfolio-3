@@ -60,3 +60,49 @@ dialog:has(.cabinet) .viewer {padding:0}
  .stats {font-size:12px}
 }
 @media(max-width:360px){.cabHead small{display:none}.cartInfo strong svg{display:none}.cartInfo span{font-size:11px}.carts button{gap:7px}}
+
+.cabHead .statsLink {background:var(--raised);padding:0 13px;border-radius:24px;min-height:38px}
+.cabHead .statsLink svg {color:var(--accent)}
+.dailyBanner {display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 18px;margin-bottom:17px;border-radius:14px;color:#fff9ea;background:#16483d}
+.dailyBanner:hover {background:#1a5749;color:white}
+.dailyBanner>svg:first-child {color:#ffcd89}
+.dailyBanner span,.recordRow div {display:grid;gap:2px}
+.dailyBanner strong {font-size:17px}
+.dailyBanner small {color:#dcefe6;font:14px/1.4 "Space Grotesk Variable",sans-serif}
+.dailyBanner b {font:12px var(--mono);margin-left:auto;color:#ffdb95;white-space:nowrap}
+.cabinet .carts {grid-template-columns:repeat(2,minmax(0,1fr))}
+.cabinet .carts button {align-items:center;flex-direction:row;gap:12px;padding:9px}
+.cabinet .cartArt {width:35%;border-radius:8px;flex:none}
+.cabinet .cartInfo {flex:1;gap:4px;padding:2px}
+.cabinet .cartInfo strong {font-size:17px}
+.cabinet .cartInfo span {font-size:13px}
+.records {max-width:570px;margin:auto}
+.records p {margin:16px 0 8px}
+.recordRow {display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--edge);padding:12px 0}
+.recordRow b {margin-left:auto;font:14px var(--mono);color:var(--accent)}
+.recordRow .cartArt {width:74px}
+.orbit .stats {margin:16px auto 8px;max-width:340px}
+.dial {display:block;width:min(100%,36dvh,310px);margin:auto;border-radius:50%;touch-action:manipulation}
+.dial svg {width:100%;display:block}
+.arcAction {padding:10px 18px;min-height:44px;margin:8px auto 0;background:var(--raised);border-radius:26px}
+@media(max-width:740px){
+ .cabinet .carts {grid-template-columns:1fr;gap:10px}
+ .cabinet .cartArt {width:min(29%,110px)}
+ .cabinet .cartInfo {gap:1px}
+ .cabinet .cartInfo span {font-size:12px}
+ .dailyBanner {padding:12px;gap:9px}
+ .dailyBanner strong {font-size:15px}
+ .dailyBanner small {font-size:12px}
+ .dailyBanner b {font-size:10px}
+ .dailyBanner>svg:last-child {display:none}
+ .recordRow {gap:7px;font-size:13px}
+ .recordRow b {font-size:12px}
+ .recordRow .cartArt {width:49px}
+ .cabHead .statsLink {font-size:12px;padding:0 8px}
+}
+@media(max-width:385px){
+ .cabHead h2 {font-size:17px}
+ .cabHead .statsLink svg,.dailyBanner>svg {display:none}
+ .cabinet .cartInfo strong {font-size:15px}
+ .cabinet .cartInfo span {font-size:11px}
+}

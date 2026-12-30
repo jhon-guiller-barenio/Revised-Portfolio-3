@@ -1,3 +1,4 @@
+import {victory} from "./records"
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Pause,Play,RotateCcw,Maximize2,Minimize2,Volume2,VolumeX} from 'lucide-react'
 import {advance,newRace,type Race} from './race'
@@ -51,7 +52,7 @@ export default function Game(){
    prev=t;paint(ctx,r)
    points(r.score);life(r.lives)
    if(result==='running')id=requestAnimationFrame(loop)
-   else set(result)
+   else {if(result==="won")victory(0);set(result)}
   }
   paint(ctx,race.current)
   if(mode==='running')id=requestAnimationFrame(loop)

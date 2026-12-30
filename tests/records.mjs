@@ -1,0 +1,17 @@
+import assert from "node:assert/strict"
+import {dayNumber,dailyBoard,completion,read,bestKeys,wins,streak,dailyKey} from "../src/records.ts"
+const d=dayNumber(new Date(2026,11,31,23,59))
+assert.equal(dayNumber(new Date(2027,0,1)),d+1)
+const a=dailyBoard(d),b=dailyBoard(d)
+for(let i=0;i<25;i++)assert.equal(a(),b())
+completion(d,7)
+completion(d,5)
+completion(d,9)
+assert.equal(wins(2),1)
+assert.equal(read(dailyKey(d)),"5")
+assert.equal(read(bestKeys[2]),"5")
+assert.equal(streak(d+1),1)
+completion(d+1,6)
+assert.equal(streak(d+1),2)
+assert.equal(streak(d+3),0)
+console.log("Daily records passed")
