@@ -216,7 +216,7 @@ function App() {
             <h1>Jhon Guiller <span className="surname">Barenio<svg aria-hidden="true" viewBox="0 0 160 12" fill="none">
               <path d="M2 10Q67 -1 157 5Q111 4 90 10" stroke="#f56327" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg></span><span>.</span></h1>
-            <p className="role">Full Stack Developer &amp; Computer Science graduate</p>
+            <p className="role">Full Stack Developer</p>
             <p>I design interfaces and build the APIs and databases behind them. I built BizFlow so shop owners can manage online orders, in-store sales, and inventory in one place.</p>
             <div className="buttons">
               <a className="primary" href="#work">View projects <ArrowDownRight /></a>
