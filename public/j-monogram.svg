@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64">
+  <title>Jhon Guiller Barenio</title>
+  <rect width="16" height="16" rx="4" fill="#191817"/>
+  <path fill="#fff8e9" d="M5 3h6v6a5 5 0 0 1-10 0h3a2 2 0 0 0 4 0V6H5Z"/>
+  <rect x="11" y="11" width="3" height="3" rx=".6" fill="#ff692c"/>
+</svg>
