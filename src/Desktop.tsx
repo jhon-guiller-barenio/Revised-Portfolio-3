@@ -1,0 +1,48 @@
+// A small illustrated computer, built from three oblique planes.
+export function Desktop() {
+  return <svg className="desktop" viewBox="0 0 466 338" aria-hidden="true" fill="#fffaf0" stroke="#201f1c" strokeWidth="2.7" strokeLinejoin="round" strokeLinecap="round">
+    <defs>
+      <pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r=".85" stroke="none" fill="#211f19"/></pattern>
+      <path id="spark" d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/>
+    </defs>
+    <path fill="url(#dots)" stroke="none" d="M32 283L216 185 451 228 259 324Z"/>
+    <g fill="none" stroke="currentColor">
+      <path d="M157 190C42 157 51 232 95 228S74 198 59 231S93 271 125 271M331 193C429 171 436 245 373 239S350 210 378 222S381 258 352 267"/>
+      <use href="#spark" x="74" y="130"/><use href="#spark" x="397" y="144"/>
+      <path d="M111 43l-14 -15m8 30-23 -6m45 -17-5 -19"/>
+    </g>
+    <use href="#spark" x="386" y="64" fill="#ff612d" stroke="currentColor"/>
+    <path d="M123 213v22l164 22 62 -30v-27Z" fill="#23211e"/>
+    <path d="M115 55Q115 49 124 46L187 20Q191 18 202 19L357 38Q367 39 367 50V208Q367 215 358 218L296 247Z"/>
+    <path d="M297 72L366 42V208Q366 215 358 218L296 247Z" fill="#d4ccba"/>
+    <path d="M305 88L366 54V208Q366 215 358 218L296 247Z" fill="url(#dots)" stroke="none"/>
+    <g transform="matrix(1 -.45 0 1 314 81)" fill="#242422" stroke="none">
+      {Array.from({length:8},(_,i)=><rect key={i} x={i*6} width="3" height="34" rx="1"/>)}
+      <path d="M0 71H52V74H0Z"/>
+    </g>
+    <g transform="matrix(1 .125 0 1 114 46)">
+      <rect width="190" height="180" rx="11"/>
+      <rect x="13" y="12" width="164" height="121" rx="14" fill="#c1b9a7"/>
+      <path d="M19 128L32 113H160L173 129" strokeWidth="1.5"/>
+      <rect x="23" y="21" width="144" height="102" rx="18" fill="#20211f"/>
+      <path d="M33 50Q32 31 49 31H65" fill="none" stroke="#545552" strokeWidth="4"/>
+      <g className="face" fill="#ff7136" stroke="none">
+        <path className="eyes" d="M71 49h10v20H71zM108 49h10v20h-10z"/>
+        <path d="M61 80h9v8h9v7h32v-7h9v-8h9v10h-9v8h-9v6H79v-6h-9v-8h-9z"/>
+      </g>
+      <rect x="18" y="145" width="21" height="21" rx="4" fill="#ff612d"/>
+      <path d="M23 155l4 -4m-4 4 4 4m7 -8 -4 8" strokeWidth="1.7"/>
+      <rect x="94" y="147" width="77" height="6" rx="3" fill="#292924"/>
+      <path d="M155 163h13"/>
+    </g>
+    <g transform="matrix(1 .14 -.98 .52 112 239)">
+      <path d="M0 66l15 15h188l-15 -15zM188 66V0l15 15v66Z" fill="#bdb5a6"/>
+      <rect width="188" height="66" rx="4"/>
+      {Array.from({length:4},(_,row)=>Array.from({length:12},(_,i)=>row===3&&i>2&&i<9?null:
+        <rect key={row*12+i} x={8+i*14.5} y={6+row*14} width={row===3&&i===2?98:12} height="11" rx="1.8" strokeWidth="1.7" fill={i===11&&row===2?'#ff612d':'#ede8dc'}/>))}
+    </g>
+    <path d="M324 303Q309 301 315 288L345 264Q352 259 368 264Q381 268 377 280L350 302Q346 307 324 303Z" fill="#c2bbaa"/>
+    <path d="M316 288L345 264Q353 257 369 263Q382 267 372 275L348 295Q341 301 316 288Z"/>
+    <path d="M337 271L364 281M351 275l12 -10" strokeWidth="1.7"/>
+  </svg>
+}

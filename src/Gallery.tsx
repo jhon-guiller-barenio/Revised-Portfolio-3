@@ -174,8 +174,8 @@ export function Projects() {
             <button key={f} aria-pressed={filter === f} onClick={() => pick(f)}>
               {
                 [
-                  "All projects",
-                  "Web applications",
+                  "All",
+                  "Web apps",
                   "Games",
                   "Hardware",
                   "Saved (" + saved.length + ")",
@@ -487,3 +487,4 @@ export function About() {
     </>
   );
 }
+
