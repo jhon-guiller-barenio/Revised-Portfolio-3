@@ -216,7 +216,7 @@ function App() {
             <h1>Jhon Guiller <span className="surname">Barenio<svg aria-hidden="true" viewBox="0 0 160 12" fill="none">
               <path d="M2 10Q67 -1 157 5Q111 4 90 10" stroke="#f56327" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg></span><span>.</span></h1>
-            <p className="role">Web developer &amp; Computer Science graduate</p>
+            <p className="role">Full Stack Developer &amp; Computer Science graduate</p>
             <p>I build web apps for running a shop, tracking expenses and playing a round of pool with friends.</p>
             <div className="buttons">
               <a className="primary" href="#work">View projects <ArrowDownRight /></a>

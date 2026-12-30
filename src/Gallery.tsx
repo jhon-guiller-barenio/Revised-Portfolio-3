@@ -547,7 +547,7 @@ export function About() {
         <h2>About me</h2>
         <div>
           <p className="lead">
-            I’m Jhon Guiller Entero Barenio, a web developer with a BS in
+            I’m Jhon Guiller Entero Barenio, a Full Stack Developer with a BS in
             Computer Science.
           </p>
           <p>
