@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
+  ArrowDownRight,
 
   Sun,
   Moon,
@@ -191,11 +192,13 @@ function App() {
         <section className="hero">
           <div className="intro">
             <div className="available">Available for opportunities</div>
-            <h1>Jhon Guiller Barenio<span>.</span></h1>
+            <h1>Jhon Guiller <span className="surname">Barenio<svg aria-hidden="true" viewBox="0 0 160 12" fill="none">
+              <path d="M2 10Q67 -1 157 5Q111 4 90 10" stroke="#f56327" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg></span><span>.</span></h1>
             <p className="role">Web developer &amp; Computer Science graduate</p>
             <p>I build tools for small businesses and games you can play with friends, right in your browser.</p>
             <div className="buttons">
-              <a className="primary" href="#work">View projects <ArrowUpRight /></a>
+              <a className="primary" href="#work">View projects <ArrowDownRight /></a>
               <a href={social[0].href}><Github size={17} /> GitHub</a>
             </div>
           </div>
@@ -209,4 +212,5 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
 

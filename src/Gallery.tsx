@@ -141,6 +141,14 @@ export function Projects() {
         visible[(visible.indexOf(item) + d + visible.length) % visible.length],
       );
   };
+  const [searchOpen, expandSearch] = useState(false);
+  const searchField = useRef<HTMLInputElement>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
+  function closeSearch() {
+    search("");
+    expandSearch(false);
+    searchButton.current?.focus();
+  }
   const [list, layout] = useState(false);
   useEffect(() => {
     const d = document.querySelector("dialog:has(.case)");
@@ -153,9 +161,19 @@ export function Projects() {
     <section id="work">
       <div className="line heading">
         <h2>
-          Selected work<sup>{String(projects.length).padStart(2, "0")}</sup>
+          Selected work<sup>{String(visible.length).padStart(2, "0")}</sup>
         </h2>
         <div className="views">
+          <button className="searchToggle" ref={searchButton}
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen} aria-controls="projectSearch"
+            onClick={() => {
+              if (searchOpen) return closeSearch();
+              expandSearch(true);
+              requestAnimationFrame(() => searchField.current?.focus());
+            }}>
+            {searchOpen ? <X /> : <Search />}
+          </button>
           {[LayoutGrid, List].map((Icon, i) => (
             <button
               key={i}
@@ -184,10 +202,17 @@ export function Projects() {
             </button>
           ))}
         </div>
-        <label className="search">
+        <label id="projectSearch" className={searchOpen || query ? "search expanded" : "search"}>
           <Search size={17} />
           <input
             type="search"
+            ref={searchField}
+            onKeyDown={e => {
+              if (e.key === "Escape") {
+                if (searchOpen) closeSearch();
+                else search("");
+              }
+            }}
             placeholder="Search projects"
             aria-label="Search projects"
             value={query}
@@ -214,6 +239,10 @@ export function Projects() {
       <div className={list ? "catalog" : "grid"}>
         {visible.map((p) => (
           <article key={p.title} className={p === projects[0] ? "feature" : ""}>
+            {!list && <div className="projectHeading">
+              <h3><button onClick={() => select(p)}>{p.title} <ArrowUpRight size={17} /></button></h3>
+              <small>{p.type}</small>
+            </div>}
             <button
               className="preview"
               aria-label={"Preview " + p.title}
@@ -247,10 +276,10 @@ export function Projects() {
               )}
             </button>
             <div className="summary">
-              <small>
-                {p.type} &nbsp; / &nbsp; {p.tag}
-              </small>
-              <h3>{p.title}</h3>
+              {list && <>
+                <small>{p.type} &nbsp; / &nbsp; {p.tag}</small>
+                <h3>{p.title}</h3>
+              </>}
               <p>{p.description.split(". ")[0].replace(/\.$/, "")}.</p>
               <div className="stack">{study(p.title).tech}</div>
               <div className="actions">
@@ -487,4 +516,5 @@ export function About() {
     </>
   );
 }
+
 

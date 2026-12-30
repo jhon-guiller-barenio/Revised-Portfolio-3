@@ -1,6 +1,15 @@
 // A small illustrated computer, built from three oblique planes.
 export function Desktop() {
-  return <svg className="desktop" viewBox="0 0 466 338" aria-hidden="true" fill="#fffaf0" stroke="#201f1c" strokeWidth="2.7" strokeLinejoin="round" strokeLinecap="round">
+  return <svg className="desktop"
+    onPointerMove={event => {
+      if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const svg = event.currentTarget;
+      const {left,top,width,height} = svg.getBoundingClientRect();
+      const x = ((event.clientX-left)/width - .45)*18;
+      const y = ((event.clientY-top)/height - .4)*12;
+      svg.style.setProperty("--look", `translate(${x}px,${y}px)`);
+    }}
+    onPointerLeave={event => event.currentTarget.style.removeProperty("--look")} viewBox="0 0 466 338" aria-hidden="true" fill="#fffaf0" stroke="#201f1c" strokeWidth="2.7" strokeLinejoin="round" strokeLinecap="round">
     <defs>
       <pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r=".85" stroke="none" fill="#211f19"/></pattern>
       <path id="spark" d="M0 -17Q1 -1 13 0Q1 1 0 17Q-1 1 -13 0Q-1 -1 0 -17Z"/>
@@ -46,3 +55,4 @@ export function Desktop() {
     <path d="M337 271L364 281M351 275l12 -10" strokeWidth="1.7"/>
   </svg>
 }
+

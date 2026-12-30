@@ -922,8 +922,8 @@ h1 span {color:#f56327}
 @media (prefers-reduced-motion:no-preference){
   .eyes {transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
   @keyframes blink {0%,47%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.08)}}
-  .machine:hover .face {transform:translate(5px,3px)}
-  .face {transition:transform .25s}
+  .face {transform:var(--look,translate(0,0))}
+  .face {transition:transform .15s ease-out}
 }
 h2 {font-size:clamp(25px,2.2vw,30px)}
 #work {padding-top:28px}
@@ -971,4 +971,54 @@ sup {font-size:12px;margin-left:8px}
 @media(max-width:370px){
   .tools .talk {display:none}
   .filters button {padding:0 5px}
+}
+
+
+/* Hand-drawn title and a quiet dot grid behind the computer. */
+h1 .surname {position:relative;display:inline-block;color:inherit}
+.surname svg {position:absolute;left:0;bottom:-.1em;width:100%;pointer-events:none}
+.intro h1 {margin-bottom:16px}
+.machine {isolation:isolate}
+.machine::before {
+  content:"";position:absolute;inset:-5% -9%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,var(--muted) .8px,transparent 1px) center/14px 14px;
+  opacity:.32;mask-image:radial-gradient(ellipse,#000 25%,transparent 72%);
+}
+.views .searchToggle {display:none}
+.projectHeading {
+  display:flex;align-items:center;gap:12px;padding-right:46px;
+  margin-bottom:10px;min-height:40px;
+}
+.projectHeading h3 {font-size:20px}
+.projectHeading button {display:flex;align-items:center;gap:6px;text-align:left}
+.projectHeading small {font-size:11px;color:var(--muted)}
+.grid .save {top:0;right:0;background:transparent;box-shadow:none;border:1px solid var(--edge)}
+.grid .save[aria-pressed=true] {background:var(--raised)}
+.grid article {border-top:1px solid var(--edge);padding-top:12px}
+.grid article .save {top:12px}
+.grid .summary {margin-top:12px}
+.grid {row-gap:24px}
+.toolbar {margin:12px 0 16px}
+@media (prefers-reduced-motion:no-preference) {
+  .logo svg,.projectHeading svg {transition:transform .3s}
+  .logo:hover svg {transform:rotate(90deg)}
+  .projectHeading button:hover svg {transform:translate(2px,-2px)}
+}
+@media(max-width:760px){
+  .views .searchToggle {display:inline-flex}
+  .heading {gap:4px}
+  .heading h2 {font-size:clamp(19px,5.7vw,25px)}
+  .views button {min-width:36px}
+  .search:not(.expanded) {display:none}
+  .machine {width:min(74%,275px)}
+  .machine .launch {right:-12%;min-height:40px}
+  .intro h1 {margin-bottom:12px}
+  .toolbar {margin:6px 0 13px}
+  .projectHeading h3 {font-size:18px}
+  .projectHeading {gap:8px}
+  .grid {row-gap:14px}
+}
+@media(max-width:370px){
+  .projectHeading small {display:none}
+  .heading sup {font-size:10px;margin-left:4px}
 }
