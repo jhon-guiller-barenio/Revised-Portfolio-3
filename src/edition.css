@@ -151,3 +151,46 @@ dialog:has(.arcade) .viewer {padding:24px;clear:none}
  .desktop:has(.plant:hover) .plant {rotate:-4deg}
  .tourImage:hover .handset {transform:translateY(-9px)}
 }
+
+/* Portfolio navigation */
+.top .logo {gap:10px;white-space:nowrap;font-size:18px;letter-spacing:-.75px}
+.top .logo span {color:inherit}
+.top .logo img {border-radius:25%;box-shadow:0 0 0 1px var(--edge)}
+#sections {gap:2px}
+#sections a {
+  display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;
+  border-radius:24px;font-weight:550;transition:background var(--ease),color var(--ease)
+}
+#sections a::after {content:none}
+#sections a::before {
+  content:"";width:6px;height:6px;background:var(--orange);border-radius:50%;
+  transform:scale(0);transition:transform var(--ease)
+}
+#sections a:hover,.top .tools > button:hover,.top .menu:hover {background:var(--raised);color:var(--text)}
+#sections a[aria-current] {background:var(--panel);box-shadow:inset 0 0 0 1px var(--edge),0 2px 3px #00000008}
+#sections a[aria-current]::before {transform:scale(1)}
+.top .tools {gap:2px}
+.top .tools > button,.top .menu {border-radius:24px;min-width:44px}
+.top .tools > .music {font-size:0;gap:0}
+.top .tools > .music[aria-expanded=true],.top .menu[aria-expanded=true] {background:var(--raised);color:var(--accent)}
+.top .talk {margin-left:8px}
+.top .talk[aria-current] {box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--orange)}
+.top .talk:hover svg {color:inherit}
+@media(min-width:1051px) {
+  #sections a[href="#contact"] {display:none}
+  .top {gap:8px}
+}
+@media(max-width:1050px) {
+  #sections.opened {
+    inset:calc(100% + 6px) 4.5% auto auto;width:min(320px,91vw);
+    max-height:calc(100dvh - 92px);overflow:auto;
+    padding:8px;border:1px solid var(--edge);border-radius:20px;
+    box-shadow:0 14px 40px #0002
+  }
+  #sections a {border-radius:12px;min-height:48px}
+}
+@media(max-width:540px) {
+  .top .logo span {display:none}
+  .top .logo img {width:32px;height:32px}
+  .top .tools .talk {margin-left:2px;padding-inline:13px}
+}

@@ -107,10 +107,11 @@ function Header({slot}:{slot:HTMLDivElement|null}) {
         <a
           className="logo"
           href="#home"
-          aria-label="JGB home"
+          aria-label="Jhon Guiller Barenio home"
           onClick={() => set(false)}
         >
-          <svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" stroke="#f56327" strokeWidth="4.5"><path d="M16 0v32M0 16h32M5 5l22 22M5 27L27 5"/></svg>JGB
+          <img src="/j-monogram.svg" width="36" height="36" alt="" />
+          <span>Jhon Guiller</span>
         </a>
         <button
           className="menu"
@@ -121,7 +122,7 @@ function Header({slot}:{slot:HTMLDivElement|null}) {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav id="sections" className={open ? "opened" : ""}>
+        <nav aria-label="Main" id="sections" className={open ? "opened" : ""}>
           {sections.map((s) => (
             <a
               key={s}
@@ -154,7 +155,7 @@ function Header({slot}:{slot:HTMLDivElement|null}) {
             {theme === "dark" ? <Sun /> : <Moon />}
           </button>
           <Player slot={slot} />
-          <a href="#contact" className="talk" onClick={() => set(false)}>
+          <a href="#contact" className="talk" aria-current={active === "Contact" ? "location" : undefined} onClick={() => set(false)}>
             Let’s talk <ArrowUpRight size={16} />
           </a>
         </div>
