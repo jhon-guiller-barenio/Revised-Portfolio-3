@@ -2,6 +2,10 @@ import { study } from "./studies";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   ArrowUpRight,
+  Star,
+  Monitor,
+  Smartphone,
+  ClipboardList,
   X,
   Heart,
   Search,
@@ -65,7 +69,41 @@ function projectLink(p?: Project) {
   } else url.searchParams.delete("project");
   return url.href;
 }
+const tour = [
+  {name:"Dashboard", icon:Monitor, url:"/retail.webp", description:"See daily sales, stock levels and recent orders in one place, whether customers shop online or at the counter."},
+  {name:"Storefront", icon:Smartphone, url:"/shop.webp", description:"Customers can browse the menu on their phone, choose items and place an order for pickup or delivery."},
+  {name:"Orders", icon:ClipboardList, url:"/orders.webp", description:"Store staff can check incoming orders and update their status from preparation through pickup or delivery."}
+];
+
+function Spotlight({open, saved, favorite}: {open:(index:number)=>void; saved:boolean; favorite:()=>void}) {
+  const [slide, show] = useState(0);
+  const current = tour[slide];
+  return <article className="spotlight">
+    <div className="story">
+      <small><Star size={14} fill="currentColor"/> Featured project</small>
+      <h3>BizFlow</h3>
+      <p aria-live="polite">{current.description}</p>
+      <div className="tourControls" role="group" aria-label="BizFlow screens">
+        {tour.map(({name,icon:Icon},i) =>
+          <button key={name} aria-pressed={i===slide} onClick={()=>show(i)}><Icon size={15}/>{name}</button>
+        )}
+      </div>
+      <div className="storyLinks">
+        <button onClick={()=>open(slide)}>View case study <ArrowUpRight size={16}/></button>
+        <a target="_blank" rel="noreferrer" href={projects[0].url}>Live site <ArrowUpRight size={15}/></a>
+      </div>
+    </div>
+    <button className="tourImage" aria-label="Preview BizFlow" onClick={()=>open(slide)}>
+      <img key={current.url} className={slide===1?"portrait":"wide"} src={current.url} alt={current.name+" preview"}/>
+      {slide===0 && <img className="handset" src="/shop.webp" alt=""/>}
+    </button>
+    <button className="starSave" aria-label="Save BizFlow" aria-pressed={saved} onClick={favorite}>
+      <Heart size={18} fill={saved?"currentColor":"none"}/>
+    </button>
+  </article>
+}
 export function Projects() {
+  const [firstScreen, setFirstScreen] = useState(0);
   const [filter, pick] = useState("All"),
     [item, setItem] = useState(projectFromUrl);
   const [query, search] = useState(""),
@@ -107,7 +145,8 @@ export function Projects() {
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
-  function select(p?: Project) {
+  function select(p?: Project, screen=0) {
+    setFirstScreen(screen);
     status("");
     if (!p && history.state?.opened) {
       history.back();
@@ -149,7 +188,13 @@ export function Projects() {
     expandSearch(false);
     searchButton.current?.focus();
   }
-  const [list, layout] = useState(false);
+  const [list, layout] = useState(() => {
+    try { return localStorage.getItem("jgb-layout") === "list"; }
+    catch { return false; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("jgb-layout",list ? "list" : "grid"); } catch {}
+  }, [list]);
   useEffect(() => {
     const d = document.querySelector("dialog:has(.case)");
     if (d) {
@@ -237,7 +282,8 @@ export function Projects() {
         </p>
       )}
       <div className={list ? "catalog" : "grid"}>
-        {visible.map((p) => (
+        {visible.map((p) => !list && p===projects[0] ?
+          <Spotlight key={p.title} open={i=>select(p,i)} saved={saved.includes(p.title)} favorite={()=>favorite(p.title)}/> : (
           <article key={p.title} className={p === projects[0] ? "feature" : ""}>
             {!list && <div className="projectHeading">
               <h3><button onClick={() => select(p)}>{p.title} <ArrowUpRight size={17} /></button></h3>
@@ -309,7 +355,7 @@ export function Projects() {
           <div key={item.title} className="case">
             <small>{item.tag}</small>
             <h2>{item.title}</h2>
-            <Shots project={item} />
+            <Shots project={item} initial={item===projects[0]?firstScreen:0} />
             <div className="caseBody">
               <div>
                 <h3>Problem</h3>
@@ -369,8 +415,8 @@ export function Projects() {
     </section>
   );
 }
-function Shots({ project }: { project: Project }) {
-  const [index, pick] = useState(0),
+function Shots({ project, initial }: { project: Project; initial:number }) {
+  const [index, pick] = useState(initial),
     [full, zoom] = useState(false);
   const shots =
     project === projects[0]
@@ -516,5 +562,6 @@ export function About() {
     </>
   );
 }
+
 
 

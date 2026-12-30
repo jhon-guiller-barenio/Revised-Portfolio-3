@@ -1,3 +1,4 @@
+import {Desktop} from "./Desktop"
 import {createPortal} from "react-dom"
 import {useEffect,useRef,useState} from 'react'
 import {Gamepad2,ArrowLeft,ArrowRight,Pause,Play,RotateCcw} from 'lucide-react'
@@ -7,7 +8,10 @@ import {advance,newRace,type Race} from './race'
 type Mode='ready'|'running'|'paused'|'won'|'lost'
 export default function Arcade(){
  const [open,set]=useState(false)
- return <><button className="launch" onClick={()=>set(true)}><Gamepad2 size={19}/>Play game</button>
+ return <><button className="arcadeStart" onClick={()=>set(true)}>
+    <Desktop/>
+    <span className="launch"><Gamepad2 size={19}/>Play game</span>
+  </button>
  {open&&createPortal(<Modal label="Solar Drift" close={()=>set(false)}><Game/></Modal>,document.body)}</>
 }
 
@@ -119,3 +123,4 @@ function paint(c:CanvasRenderingContext2D,r:Race){
  c.restore()
  if(r.flash){c.strokeStyle='#ff5533';c.lineWidth=24;c.strokeRect(0,0,960,630)}
 }
+

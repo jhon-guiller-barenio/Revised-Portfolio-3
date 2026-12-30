@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { projects, social } from "./content";
 import { Player } from "./Player";
-import {Desktop} from "./Desktop";
+
 import Arcade from "./Arcade";
 import Contact from "./Contact";
 import { Projects, About, Modal, slug } from "./Gallery";
@@ -202,7 +202,7 @@ function App() {
               <a href={social[0].href}><Github size={17} /> GitHub</a>
             </div>
           </div>
-          <div className="machine"><Desktop/><Arcade /></div>
+          <div className="machine"><Arcade /></div>
         </section>
         <Projects />
         <About />
@@ -212,5 +212,6 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
 
 

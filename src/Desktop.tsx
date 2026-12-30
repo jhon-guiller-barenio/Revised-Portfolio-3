@@ -39,6 +39,15 @@ export function Desktop() {
         <path className="eyes" d="M71 49h10v20H71zM108 49h10v20h-10z"/>
         <path d="M61 80h9v8h9v7h32v-7h9v-8h9v10h-9v8h-9v6H79v-6h-9v-8h-9z"/>
       </g>
+      <g className="raceScreen" stroke="none">
+        <circle cx="95" cy="68" r="25" fill="#ff7136"/>
+        <path d="M69 59h52m-52 7h52m-52 7h52" stroke="#20211f" strokeWidth="3"/>
+        <path d="M26 77l22 -19 21 17 13 -10 13 11 18 -9 8 4 21 -14 23 19v21H26Z" fill="#20211f"/>
+        <path d="M28 79H162M85 79l-44 36m64 -36 44 36" stroke="#ff7136" strokeWidth="3"/>
+        <path d="M95 83v3m0 5v5m0 8v10" stroke="#fffaf0" strokeWidth="3" className="road"/>
+        <path d="M46 42h5v5h-5zM129 34h4v4h-4zM147 47h3v3h-3z" fill="#fffaf0"/>
+      </g>
+      <rect className="screenTarget" x="23" y="21" width="144" height="102" rx="18" fill="transparent" stroke="none"/>
       <rect x="18" y="145" width="21" height="21" rx="4" fill="#ff612d"/>
       <path d="M23 155l4 -4m-4 4 4 4m7 -8 -4 8" strokeWidth="1.7"/>
       <rect x="94" y="147" width="77" height="6" rx="3" fill="#292924"/>
@@ -55,4 +64,5 @@ export function Desktop() {
     <path d="M337 271L364 281M351 275l12 -10" strokeWidth="1.7"/>
   </svg>
 }
+
 

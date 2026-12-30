@@ -1022,3 +1022,74 @@ h1 .surname {position:relative;display:inline-block;color:inherit}
   .projectHeading small {display:none}
   .heading sup {font-size:10px;margin-left:4px}
 }
+
+
+.arcadeStart {display:block;width:100%;color:var(--text)}
+.arcadeStart:hover {color:var(--text)}
+.arcadeStart .launch {transition:transform .2s,background .2s}
+.raceScreen {opacity:0}
+.arcadeStart:is(:focus-visible,:has(.screenTarget:hover),:has(.launch:hover)) .raceScreen {opacity:1}
+.arcadeStart:is(:focus-visible,:has(.screenTarget:hover),:has(.launch:hover)) .face {opacity:0}
+.arcadeStart:is(:focus-visible,:has(.screenTarget:hover)) .launch {background:#ff773e;color:#191917;transform:rotate(0deg)}
+.grid .spotlight {
+  grid-column:1/-1;display:grid;grid-template-columns:44% 56%;align-items:center;
+  background:#103f36;color:#fffdf2;border:0;border-radius:22px;overflow:hidden;
+  padding:0;isolation:isolate;--focus:#ffcd82;
+}
+.spotlight :focus-visible {outline-color:var(--focus)}
+.story {padding:clamp(25px,3vw,44px) 0 clamp(25px,3vw,44px) clamp(24px,3.1vw,48px)}
+.story small {display:flex;align-items:center;gap:9px;color:#fdd291;text-transform:uppercase;letter-spacing:.1em;font:600 11px var(--mono)}
+.story h3 {font-size:clamp(28px,2.6vw,38px);margin:15px 0 8px;letter-spacing:-.045em}
+.story p {max-width:40ch;min-height:4.86em;color:#e0eee6;font-size:15px}
+.tourControls,.storyLinks,.storyLinks>*,.tourControls button,.starSave {display:flex;align-items:center;justify-content:center}
+.tourControls,.storyLinks {justify-content:flex-start;gap:8px;margin-top:20px}
+.tourControls button {border:1px solid #ffffff45;padding:0 11px;border-radius:9px;gap:6px;color:#f3fff9;font-size:13px;min-height:40px}
+.tourControls button:hover {border-color:white}
+.tourControls button[aria-pressed=true] {background:#e4f5db;color:#12372e}
+.storyLinks {gap:22px;margin-top:24px}
+.storyLinks>* {gap:6px;font-weight:600;font-size:14px;min-height:43px}
+.storyLinks button {padding:0 17px;background:#fffdf4;color:#143d34;border-radius:26px}
+.storyLinks button:hover {background:#fdd291;color:#12352a}
+.storyLinks a:hover {color:#fdd291}
+.starSave {position:absolute;top:16px;right:16px;border-radius:50%;width:40px;height:40px;background:#123d33;color:white;border:1px solid #ffffff60}
+.starSave:is(:hover,[aria-pressed=true]) {background:#ffe4bd;color:#963406}
+.tourImage {position:relative;width:100%;height:100%;min-height:355px;isolation:isolate}
+.tourImage::before,.tourImage::after {content:"";position:absolute;inset:0;z-index:-1}
+.tourImage::before {background:radial-gradient(ellipse at 56% 72%,#82c99b88,transparent 70%)}
+.tourImage::after {background:repeating-radial-gradient(ellipse at 58% 75%,transparent 0 22px,#ceffde30 23px,transparent 24px);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.tourImage img {position:absolute;height:auto;border:4px solid #112720;box-shadow:0 14px 32px #04130f60;transition:transform .35s}
+.tourImage .wide {width:77%;left:9%;top:50%;translate:0 -50%;border-radius:12px}
+.tourImage .handset {width:20%;bottom:7%;right:8%;border-radius:16px}
+.tourImage .portrait {height:90%;top:5%;left:50%;translate:-50%;border-radius:20px}
+@media(prefers-reduced-motion:no-preference){
+  .tourImage:hover img {transform:translateY(-5px)}
+  .tourImage img {animation:appear .3s ease}
+}
+@media(max-width:1020px){
+  .tourControls button {padding:0 9px;font-size:12px}
+  .tourControls svg {display:none}
+  .story p {font-size:14px}
+  .storyLinks {gap:12px}
+  .storyLinks>* {font-size:13px}
+}
+@media(max-width:760px){
+  .grid .spotlight {grid-template-columns:minmax(0,1fr);border-radius:16px}
+  .story {padding:26px 20px 0}
+  .story h3 {margin:13px 0 6px}
+  .story p {max-width:100%}
+  .tourControls {gap:5px;margin-top:14px}
+  .tourControls button {padding:0 6px;flex:auto}
+  .storyLinks {margin-top:14px;gap:18px}
+  .starSave {top:12px;right:12px}
+  .tourImage {height:auto;aspect-ratio:1.58;min-height:0}
+  .tourImage .handset {border-width:2px;border-radius:9px}
+  .tourImage .wide {border-width:2px;border-radius:7px}
+  .tourImage::after {mask-image:linear-gradient(transparent,#000 48%)}
+}
+@media(max-width:365px){
+  .story {padding-inline:13px}
+  .storyLinks {gap:11px}
+  .storyLinks button {padding:0 10px}
+  .tourControls button {font-size:11px}
+  .story p {min-height:6.48em}
+}
