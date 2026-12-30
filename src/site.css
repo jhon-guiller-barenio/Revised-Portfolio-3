@@ -564,7 +564,7 @@ form label {
   font-size: 14px;
   min-width: 0;
 }
-form label:nth-child(n + 3),
+form label,
 form p {
   grid-column: 1/-1;
 }
@@ -1197,3 +1197,4 @@ dialog:has(.case) .exit {top:6px;margin:6px 10px 0 0;z-index:6;background:transp
   .switcher button {width:35px}
   .shots .actions button {padding:0 5px;font-size:11px}
 }
+

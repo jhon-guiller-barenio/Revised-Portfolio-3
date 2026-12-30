@@ -45,7 +45,7 @@ function Field({
   max,
 }: {
   label: string;
-  id: string;
+  id: "email" | "message";
   min?: number;
   max: number;
 }) {
@@ -75,15 +75,15 @@ function Field({
       {label}
       {id === "message" ? (
         <textarea
-          rows={3}
+          rows={5}
           {...props}
           onChange={(e) => check(e.target)}
           onBlur={(e) => check(e.target)}
         />
       ) : (
         <input
-          type={id === "email" ? "email" : "text"}
-          autoComplete={id === "subject" ? "off" : id}
+          type="email"
+          autoComplete="email"
           {...props}
           onBlur={(e) => check(e.target)}
           onChange={(e) => check(e.target)}
@@ -116,17 +116,17 @@ export default function Contact() {
       string,
       string
     >;
-    if (!data.name.trim() || data.message.trim().length < 10) {
-      status("Enter your name and at least 10 characters in your message.");
+    if (data.message.trim().length < 10) {
+      status("Enter at least 10 characters in your message.");
       return;
     }
     const url =
       "mailto:" +
       email +
       "?subject=" +
-      encodeURIComponent(data.subject) +
+      encodeURIComponent("Portfolio inquiry") +
       "&body=" +
-      encodeURIComponent(data.message + "\n\n" + data.name + "\n" + data.email);
+      encodeURIComponent(data.message + "\n\nReply to: " + data.email);
     backup("");
     if (!direct) {
       status(
@@ -176,9 +176,7 @@ export default function Contact() {
             ))}
           </div>
           <form onSubmit={send}>
-            <Field id="name" label="Name" max={100} />
             <Field id="email" label="Email" max={254} />
-            <Field id="subject" label="Subject" max={140} />
             <Field id="message" label="Message" min={10} max={4000} />
             <input hidden name="website" autoComplete="off" />
             <button className="action magnetic" disabled={state === "Sending…"}>
@@ -201,4 +199,5 @@ export default function Contact() {
     </>
   );
 }
+
 
