@@ -2,6 +2,25 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Copy, Check } from "lucide-react";
 import { email, social } from "./content";
 const direct = import.meta.env.VITE_DIRECT_CONTACT === "true";
+function Postmark() {
+  return <svg className="postmark" aria-hidden="true" viewBox="0 0 268 152" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" fill="none">
+    <g transform="translate(22 40) rotate(-9 69 45)">
+      <rect x="4" y="5" width="138" height="89" rx="6" fill="currentColor"/>
+      <rect width="138" height="89" rx="6" fill="#ff854d" stroke="#26221c"/>
+      <path d="M2 86L55 39H85L136 86" stroke="#26221c"/>
+      <path d="M2 3L63 54Q69 59 75 54L136 3" fill="#ffb58d" stroke="#26221c"/>
+      <circle cx="69" cy="52" r="15" fill="#fff9e7" stroke="#26221c"/>
+      <path d="M69 42v20m-10 -10h20m-17 -7 14 14m0 -14 -14 14" stroke="#26221c"/>
+    </g>
+    <g transform="translate(196 43) rotate(14)">
+      <circle r="36" fill="var(--bg)"/><circle r="30" strokeDasharray="2 3"/>
+      <text y="5" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="18" stroke="none" fill="currentColor">JGB</text>
+      <path d="M-10 -12h20m-20 24h20"/>
+    </g>
+    {[0,9,18].map(i=><path key={i} transform={'translate(0 '+i+')'} d="M160 92q12 -8 24 0t24 0t24 0t24 0" strokeWidth="1.6"/>)}
+    <path d="M13 30l11 6m1 -21 8 14M46 9v15" strokeLinecap="round"/>
+  </svg>
+}
 function Manila() {
   const [now, set] = useState(new Date());
   useEffect(() => {
@@ -139,6 +158,7 @@ export default function Contact() {
         </h2>
         <div className="contactGrid">
           <div>
+            <Postmark/>
             <p>Available for projects and opportunities.</p>
             <div className="email">
               <a href={"mailto:" + email}>{email}</a>
@@ -181,3 +201,4 @@ export default function Contact() {
     </>
   );
 }
+

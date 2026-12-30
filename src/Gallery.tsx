@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Star,
+  Gamepad2, ChevronLeft, ChevronRight, BadgeCheck,
   Monitor,
   Smartphone,
   ClipboardList,
@@ -27,10 +28,12 @@ export function Modal({
   close,
   label,
   children,
+  onKeyDown,
 }: {
   close: () => void;
   label: string;
   children: ReactNode;
+  onKeyDown?: React.KeyboardEventHandler<HTMLDialogElement>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -46,7 +49,7 @@ export function Modal({
     };
   }, []);
   return (
-    <dialog ref={dialog} aria-label={label} onCancel={close} data-lenis-prevent>
+    <dialog onKeyDown={onKeyDown} ref={dialog} aria-label={label} onCancel={close} data-lenis-prevent>
       <button className="exit disc" onClick={close} aria-label="Close">
         <X />
       </button>
@@ -102,6 +105,10 @@ function Spotlight({open, saved, favorite}: {open:(index:number)=>void; saved:bo
     </button>
   </article>
 }
+function Stack({title}: {title:string}) {
+  return <div className="techList">{study(title).tech.split(" · ").map(tool=><span key={tool}>{tool}</span>)}</div>
+}
+
 export function Projects() {
   const [firstScreen, setFirstScreen] = useState(0);
   const [filter, pick] = useState("All"),
@@ -174,11 +181,12 @@ export function Projects() {
       status(url);
     }
   }
+  // Removing the current favorite should leave its case study readable.
+  const sequence = item && !visible.includes(item) ? [item, ...visible] : visible;
+  const position = item ? sequence.indexOf(item) : 0;
   const step = (d: number) => {
-    if (item)
-      select(
-        visible[(visible.indexOf(item) + d + visible.length) % visible.length],
-      );
+    if (item && sequence.length > 1)
+      select(sequence[(position + d + sequence.length) % sequence.length]);
   };
   const [searchOpen, expandSearch] = useState(false);
   const searchField = useRef<HTMLInputElement>(null);
@@ -286,8 +294,11 @@ export function Projects() {
           <Spotlight key={p.title} open={i=>select(p,i)} saved={saved.includes(p.title)} favorite={()=>favorite(p.title)}/> : (
           <article key={p.title} className={p === projects[0] ? "feature" : ""}>
             {!list && <div className="projectHeading">
-              <h3><button onClick={() => select(p)}>{p.title} <ArrowUpRight size={17} /></button></h3>
-              <small>{p.type}</small>
+              <span className="kind" data-kind={p.type} aria-hidden="true">
+                {p.type==="Games"?<Gamepad2 size={19}/>:p.type==="Hardware"?<Cpu size={19}/>:<Monitor size={19}/>}
+              </span>
+              <h3><button onClick={() => select(p)}>{p.title}</button></h3>
+              <i aria-hidden="true"/>
             </div>}
             <button
               className="preview"
@@ -327,14 +338,14 @@ export function Projects() {
                 <h3>{p.title}</h3>
               </>}
               <p>{p.description.split(". ")[0].replace(/\.$/, "")}.</p>
-              <div className="stack">{study(p.title).tech}</div>
+              <Stack title={p.title}/>
               <div className="actions">
                 <button onClick={() => select(p)}>
                   View case study <ArrowUpRight />
                 </button>
                 {p.url && (
                   <a target="_blank" rel="noreferrer" href={p.url}>
-                    Live site
+                    Live site <ArrowUpRight size={14}/>
                   </a>
                 )}
               </div>
@@ -351,10 +362,26 @@ export function Projects() {
         ))}
       </div>
       {item && (
-        <Modal label={item.title} close={() => select()}>
+        <Modal onKeyDown={event=>{
+            if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+            if(event.key==="ArrowLeft" || event.key==="ArrowRight"){
+              event.preventDefault();
+              step(event.key==="ArrowLeft"?-1:1);
+            }
+          }} label={item.title} close={() => select()}>
           <div key={item.title} className="case">
-            <small>{item.tag}</small>
-            <h2>{item.title}</h2>
+            <div className="caseBar">
+              <small>Case study</small>
+              {sequence.length>1 && <div className="switcher">
+                <button aria-label="Previous project" aria-keyshortcuts="ArrowLeft" onClick={()=>step(-1)}><ChevronLeft/></button>
+                <span aria-live="polite">{String(position+1).padStart(2,"0")} / {String(sequence.length).padStart(2,"0")}</span>
+                <button aria-label="Next project" aria-keyshortcuts="ArrowRight" onClick={()=>step(1)}><ChevronRight/></button>
+              </div>}
+            </div>
+            <div className="caseTitle">
+              <div><small>{item.tag}</small><h2>{item.title}</h2></div>
+              <Stack title={item.title}/>
+            </div>
             <Shots project={item} initial={item===projects[0]?firstScreen:0} />
             <div className="caseBody">
               <div>
@@ -372,8 +399,7 @@ export function Projects() {
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <h3>Built with</h3>
-                <p>{study(item.title).tech}</p>
+
               </div>
             </div>
             <div className="actions">
@@ -403,12 +429,7 @@ export function Projects() {
               </button>
               <span role="status">{copy}</span>
             </div>
-            {visible.length > 1 && (
-              <div className="line pager">
-                <button onClick={() => step(-1)}>← Previous project</button>
-                <button onClick={() => step(1)}>Next project →</button>
-              </div>
-            )}
+
           </div>
         </Modal>
       )}
@@ -553,7 +574,7 @@ export function About() {
                   {c.title}
                 </a>
               ) : (
-                <span key={c.title}>{c.title}</span>
+                <span key={c.title}><BadgeCheck size={16}/> {c.title}</span>
               ),
             )}
           </div>
