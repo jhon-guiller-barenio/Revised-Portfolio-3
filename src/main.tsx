@@ -24,7 +24,7 @@ import "./arcade.css";
 import "./edition.css";
 
 const sections = ["Home", "Work", "About", "Experience", "Contact"];
-function Header() {
+function Header({slot}:{slot:HTMLDivElement|null}) {
   const [theme, change] = useState(() => {
     try {
       return localStorage.getItem("theme") === "dark" ? "dark" : "light";
@@ -153,7 +153,7 @@ function Header() {
           >
             {theme === "dark" ? <Sun /> : <Moon />}
           </button>
-          <Player />
+          <Player slot={slot} />
           <a href="#contact" className="talk" onClick={() => set(false)}>
             Let’s talk <ArrowUpRight size={16} />
           </a>
@@ -201,12 +201,13 @@ function Header() {
   );
 }
 function App() {
+  const [slot,setSlot]=useState<HTMLDivElement|null>(null)
   return (
     <>
       <a className="skip" href="#work">
         Skip to work
       </a>
-      <Header />
+      <Header slot={slot} />
       <main className="wrap" id="home">
         <section className="hero">
           <div className="intro">
@@ -222,7 +223,7 @@ function App() {
               <a aria-label="GitHub" className="gitLink" href={social[0].href}><Github size={17} /> GitHub</a>
             </div>
           </div>
-          <div className="machine"><Arcade /></div>
+          <div className="machine"><Arcade slot={setSlot} /></div>
         </section>
         <Projects />
         <About />
@@ -232,6 +233,7 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
 
 
 

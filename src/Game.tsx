@@ -56,7 +56,7 @@ export default function Game(){
   paint(ctx,race.current)
   if(mode==='running')id=requestAnimationFrame(loop)
   function key(e:KeyboardEvent){
-   if(e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.altKey||e.ctrlKey||e.metaKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return
    const k=e.key.toLowerCase()
    if(['arrowleft','arrowright','a','d','p'].includes(k)){
     e.preventDefault()
@@ -158,5 +158,6 @@ function paint(c:CanvasRenderingContext2D,r:Race){
  c.restore()
  if(r.flash){c.strokeStyle='#ff5533';c.lineWidth=24;c.strokeRect(0,0,960,630)}
 }
+
 
 

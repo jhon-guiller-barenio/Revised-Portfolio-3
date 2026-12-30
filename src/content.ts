@@ -102,6 +102,7 @@ export const projects = [
   },
 ];
 export const tracks = [
+  { name: "Afterglow Drive", genre: "Arcade", src: "/afterglow.mp3" },
   { name: "Midnight Walk", genre: "Lo-fi", src: "/midnight.mp3" },
   { name: "Still Water", genre: "Ambient", src: "/still.mp3" },
   { name: "After Hours", genre: "Synthwave", src: "/pulse.mp3" },
@@ -157,3 +158,4 @@ export const projectNotes: Record<
     tech: "Arduino · LM35 · Bluetooth",
   },
 };
+

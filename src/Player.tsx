@@ -1,3 +1,4 @@
+import {createPortal} from "react-dom";
 import { useState, useRef, useEffect, type PointerEvent } from "react";
 import {
   Play,
@@ -28,7 +29,7 @@ function energy(value: number) {
   audioEnergy.level = value;
   document.documentElement.style.setProperty("--beat", String(value));
 }
-export function Player() {
+export function Player({slot}:{slot:HTMLDivElement|null}) {
   const audio = useRef<HTMLAudioElement>(null),
     wave = useRef<HTMLCanvasElement>(null),
     panel = useRef<HTMLDivElement>(null),
@@ -243,6 +244,24 @@ export function Player() {
         <AudioLines size={20} className={playing ? "pulse" : ""} />
         Music
       </button>
+      {slot && createPortal(<div className="soundDeck">
+        <button className="startAudio" aria-label={playing?"Pause music":"Play music"} onClick={toggle}>{playing?<Pause/>:<Play/>}</button>
+        <label>Arcade music
+         <select aria-label="Choose music" value={index} onChange={e=>{
+           const i=Number(e.target.value)
+           if(playing)start(i)
+           else {
+             clearTimeout(timer.current)
+             set(i);warn("");seek(0);length(0);audio.current!.src=songs[i].src
+           }
+         }}>{songs.map((song,i)=><option key={song.src} value={i}>{song.name}</option>)}</select>
+        </label>
+        <button aria-label="Loop music" aria-pressed={repeat} onClick={()=>loop(!repeat)}><Repeat/></button>
+        <button aria-label={muted?"Unmute music":"Mute music"} onClick={()=>mute(!muted)}>{muted?<VolumeX/>:<Volume2/>}</button>
+        <input aria-label="Music volume" type="range" min="0" max="1" step=".01" value={volume}
+          onChange={e=>{mute(false);level(+e.target.value)}}/>
+        {error&&<p role="alert">{error}</p>}
+      </div>,slot)}
       <audio
         ref={audio}
         src={tracks[0].src}
@@ -451,4 +470,5 @@ export function Player() {
     </div>
   );
 }
+
 
