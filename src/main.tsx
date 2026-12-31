@@ -22,6 +22,7 @@ import "@fontsource-variable/space-grotesk";
 import "./site.css";
 import "./arcade.css";
 import "./edition.css";
+import { inject } from '@vercel/analytics';
 
 const sections = ["Home", "Work", "About", "Experience", "Contact"];
 function Header({slot}:{slot:HTMLDivElement|null}) {
@@ -233,6 +234,7 @@ function App() {
     </>
   );
 }
+inject();
 createRoot(document.getElementById("root")!).render(<App />);
 
 
