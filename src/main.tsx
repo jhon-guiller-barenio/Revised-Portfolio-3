@@ -12,6 +12,7 @@ import {
   Command,
   Search,
 } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import { projects, social } from "./content";
 import { Player } from "./Player";
 
@@ -230,6 +231,7 @@ function App() {
         <About />
         <Contact />
       </main>
+      <Analytics />
     </>
   );
 }
